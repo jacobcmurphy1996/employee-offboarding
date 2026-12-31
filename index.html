@@ -358,11 +358,28 @@ main footer.portfolioEnd{display:flex;gap:16px;justify-content:space-between;fle
 @media(max-width:740px){main article,main .notes article,main .impactGrid article{padding:15px}main h3,#server h3,.inspect h3,.zoneInfo h3{font-size:20px}}
 </style></head>
 <body id="top">
-<main><header class="portfolio"><b>Jacob Murphy</b><nav aria-label="Project"><a href="#demo">Walkthrough</a><a href="#impact">Manager handoff</a><a href="#architecture">Architecture</a><a href="#source">PowerShell</a></nav></header>
+<style>#engineering{margin:40px 0;min-width:0}#engineering table{width:100%;border-collapse:collapse;text-align:left}#engineering td,#engineering th{padding:10px;border-bottom:1px solid #30465b}#engineering th{color:#74efd1}#engineering details{min-width:0;padding:12px 16px;margin:8px 0}#engineering summary{cursor:pointer}#engineering pre{max-height:48vh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 Consolas,monospace}</style><style>
+#brief{margin:16px 0 0;padding:13px 16px;max-width:920px}
+#brief:not([open]){background:transparent}
+.briefGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(265px,100%),1fr));gap:18px;margin:16px 0}
+#opening .briefGrid p{font-size:16px;margin:6px 0 0}
+#brief b,#brief a,#extension a{color:var(--accent)}
+#impact .milestones:has(#extraDay:not([hidden])){grid-template-columns:repeat(5,minmax(0,1fr))}
+#extraDay[hidden]{display:none}
+#extension .exception{padding:12px;background:#16334b;border-radius:8px;cursor:pointer}
+#engineering table{font-size:15px}
+#engineering details summary{overflow-wrap:anywhere}
+#engineering pre{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:740px){#impact .milestones:has(#extraDay:not([hidden])){grid-template-columns:repeat(2,minmax(0,1fr))}#engineering td,#engineering th{padding:8px 5px}}
+</style><main><header class="portfolio"><b>Jacob Murphy</b><nav aria-label="Project"><a href="#demo">Walkthrough</a><a href="#impact">Manager handoff</a><a href="#architecture">Architecture</a><a href="#source" onclick="document.getElementById(&quot;source&quot;).open=true">PowerShell</a><a href="#engineering">Offline lab</a></nav></header>
 <section id="opening"><small>IDENTITY / EMPLOYEE OFFBOARDING</small><h1>When someone leaves, who takes over?</h1>
-<p>When an employee left, managers needed access to mail, files and groups to keep work moving. I automated those handoffs alongside account shutdown, eliminating routine follow-up tickets for roughly 4,000 in-scope member accounts.</p>
-<button id="tour">Start offboarding ↓</button><a class="introLink" href="#impact">Explore the handoff</a>
-<p class="duration">1 minute · Interactive simulation · Fictional data</p></section><section id="demo" class="wrap" tabindex="-1" aria-label="Guided employee offboarding">
+<p>I automated access removal and manager handoffs across two Microsoft identity environments. For roughly 4,000 member accounts, managers could take over mail, files and groups without separate helpdesk tickets.</p>
+<button id="tour">Start Alex’s offboarding ↓</button><a class="introLink" href="#impact">See what the manager receives</a>
+<p class="duration">1 minute · Fictional employee · No live changes</p>
+<details id="brief"><summary>Short on time? See the outcome in 30 seconds</summary>
+<div class="briefGrid"><div><b>Protect the account</b><p>Alex’s sign-in is blocked, but 14 group memberships remain. A retry clears them without repeating completed work. A human still reviews one privileged role and two licenses.</p></div>
+<div><b>Keep the team working</b><p>The manager receives mailbox and OneDrive access, ownership of shared resources and a deletion deadline. Extra time requires a documented exception.</p></div></div>
+<a href="#architecture">Compare the cloud and field environments</a> · <a href="#engineering">Inspect the PowerShell and tests</a></details></section><section id="demo" class="wrap" tabindex="-1" aria-label="Guided employee offboarding">
 <div class="meta">Part 1 · Remove access · Fictional employee</div>
 <h2>Alex’s last day in Finance</h2>
 <ol class="route" id="route" aria-label="Guided demo progress"><li><span>01</span>Watch the failure</li><li><span>02</span>Retry safely</li><li><span>03</span><b>Verify the result</b></li></ol>
@@ -404,20 +421,20 @@ main footer.portfolioEnd{display:flex;gap:16px;justify-content:space-between;fle
 <div class="handoff">
 <div class="meta">Manager’s view &nbsp; / &nbsp; Illustrative timeline</div>
 <h3>Follow the 30-day handoff</h3>
-<p>Choose a milestone to see what the manager received and what the systems did.</p>
+<p>Select a day to read the manager update. Then try a seven-day extension to see what changes.</p>
 <div class="milestones" role="group" aria-label="Days since departure">
 <button type="button" data-day="0" aria-pressed="true">Day 0<span>Handoff</span></button>
 <button type="button" data-day="23" aria-pressed="false">Day 23<span>One week left</span></button>
 <button type="button" data-day="29" aria-pressed="false">Day 29<span>Final reminder</span></button>
-<button type="button" data-day="30" aria-pressed="false">Day 30<span>Deletion</span></button>
+<button type="button" data-day="30" aria-pressed="false">Day 30<span id="deadline">Deletion</span></button><button id="extraDay" type="button" data-day="37" aria-pressed="false" hidden>Day 37<span>Review due</span></button>
 </div>
 <div id="mailStory" aria-live="polite" aria-atomic="true">
 <div class="meta" id="letterType"></div><h3 id="subjectLine"></h3><p id="letterText"></p>
 <ul id="resources"><li><b>Mailbox and OneDrive</b> &nbsp; Delegate access to the manager.</li><li><b>Groups and distribution lists</b> &nbsp; Transfer management of resources Alex owned.</li><li><b>SharePoint</b> &nbsp; Reassign responsibility for Alex’s sites.</li></ul>
 </div>
-<details id="extension"><summary>What if the manager needed more time?</summary>
+<details id="extension"><summary>Try an approved seven-day extension</summary>
 <p>The manager requested an extension with a duration and business justification. We submitted a GitHub pull request to add the account to the processing exception list. An approved exception changed the deletion schedule. It did not restore the employee’s sign-in.</p>
-<label class="exception"><input id="exception" type="checkbox"> Simulate an approved exception covering day 30</label></details>
+<label class="exception"><input id="exception" type="checkbox"> Approve seven extra days for Alex before the first reminder</label><p>This example moves the deletion review to day 37. Sign-in stays blocked. The reminder schedule after approval is unverified. <a href="#engineering">Check the PowerShell results ↓</a></p></details>
 <p class="caption">This timeline illustrates my workflow with a fictional employee. No messages are sent and no accounts or permissions change. The simulated license hold does not grant a deletion extension.</p>
 </div>
 <a class="impactLink" href="#quality">How I checked account data <span aria-hidden="true">↓</span></a>
@@ -511,7 +528,188 @@ $result.OwnedGroupsReassigned.Add($entry)</code></pre><p><b>Invoke-LabNetworkTer
 <a href="Offboarding.ps1" download>Download PowerShell source</a> <a href="#source">Read code on this page</a>
 <a href="CONTROLS.md">Read the control evidence</a></details>
 </section>
-<footer class="portfolioEnd"><span>Jacob Murphy · Cybersecurity Engineer</span><a href="#opening">Back to top ↑</a></footer></main>
+<section id="engineering"><small>OFFLINE POWERSHELL LAB · 8 TESTS PASSED</small><h2>What happens when a manager needs more time?</h2><p>Compare the normal schedule with a seven-day exception for one employee. Access stays disabled in both cases. Only the approved account receives extra time before deletion review.</p>
+<div style="overflow:auto"><table><thead><tr><th>Account</th><th>Day</th><th>Message due</th><th>Retention decision</th></tr></thead><tbody><tr><td>Alex</td><td>0</td><td>Notify manager of departure, groups and handoff</td><td>Retain disabled account</td></tr><tr><td>Alex</td><td>23</td><td>Seven days remaining</td><td>Retain disabled account</td></tr><tr><td>Alex</td><td>29</td><td>Final reminder</td><td>Retain disabled account</td></tr><tr><td>Alex</td><td>30</td><td>None</td><td>Eligible for Entra soft deletion</td></tr><tr><td>Field employee</td><td>30</td><td>None</td><td>Eligible for on-premises AD deletion</td></tr><tr><td>Alex · extended</td><td>30</td><td>Exception schedule unverified</td><td>Approved extension</td></tr><tr><td>Alex · extended</td><td>37</td><td>Exception schedule unverified</td><td>Eligible for Entra soft deletion</td></tr></tbody></table></div><p>Alex represents worker-01 in Entra ID. The field employee represents worker-02 in on-premises AD. The last two rows illustrate an extension. Reminder timing under the exception is unverified.</p>
+<h3>Inspect the implementation</h3><p>Recorded results from synthetic data. Open a file below to review the reconstructed code, tests and design notes.</p>
+<details><summary>Run both schedules · Preview-Lifecycle.ps1</summary><pre tabindex="0">#Requires -Version 7.5
+param([switch]$Extend)
+Set-StrictMode -Version Latest
+$ErrorActionPreference = &#39;Stop&#39;
+. &quot;$PSScriptRoot/src/Lifecycle.ps1&quot;
+$people = Get-Content &quot;$PSScriptRoot/samples/departures.json&quot; -Raw | ConvertFrom-Json -DateKind String
+if ($Extend) {
+    $people[0].extension = @{employeeId=$people[0].employeeId;approved=$true;days=7;reason=&#39;Complete project handover&#39;;pullRequest=&#39;PR-17&#39;}
+}
+foreach ($person in $people) {
+    foreach ($day in 0,23,29,30,37) {
+        Get-LifecyclePlan $person ([datetimeoffset]$person.effective).AddDays($day)
+    }
+}</pre></details><details><summary>Manager handoff and retention logic · Lifecycle.ps1</summary><pre tabindex="0"># Offline plan for a point in time. No writes to a directory or notification service.
+function Get-LifecyclePlan {
+    param([Parameter(Mandatory)]$Person,[Parameter(Mandatory)][datetimeoffset]$AsOf)
+    if (!$Person.employeeId -or $Person.directory -notin &#39;Cloud&#39;,&#39;Hybrid&#39; -or
+        $Person.approved -isnot [bool] -or !$Person.approved -or
+        $Person.protected -isnot [bool] -or $Person.protected) { throw &#39;Review identity and approval&#39; }
+    if (!$Person.effective) { throw &#39;Missing effective time&#39; }
+    $start = [datetimeoffset]$Person.effective
+    if ($start -gt $AsOf) { throw &#39;Not yet effective&#39; }
+    $day = [int][math]::Floor(($AsOf - $start).TotalDays)
+    $cloud = $Person.directory -eq &#39;Cloud&#39;
+    $access = if ($cloud) {
+        @(&#39;Block Entra sign-in&#39;,&#39;Revoke sessions&#39;,&#39;Remove group memberships&#39;)
+    } else {
+        @(&#39;Disable AD account&#39;,&#39;Remove field group&#39;,(&#39;Write AD description: Terminated &#39; + $start.UtcDateTime.ToString(&#39;yyyy-MM-dd&#39;)))
+    }
+    $handoff = @()
+    $message = &#39;None&#39;
+    $state = &#39;Retain disabled account&#39;
+    $review = @()
+    $held = $false
+    if ($cloud) {
+        if ([string]::IsNullOrWhiteSpace($Person.manager) -or $Person.manager -eq $Person.employeeId) {
+            $review += &#39;Verify manager before delegating&#39;
+        } else {
+            $handoff = @(&#39;Mailbox&#39;,&#39;OneDrive&#39;) + @($Person.owned)
+        }
+    }
+    $x = $Person.extension
+    if ($null -ne $x) {
+        if ($x.approved -isnot [bool] -or !$x.approved -or !$x.pullRequest -or
+            [string]::IsNullOrWhiteSpace($x.reason) -or ($x.days -isnot [long] -and $x.days -isnot [int]) -or
+            $x.days -lt 1 -or $x.employeeId -ne $Person.employeeId) {
+            $review += &#39;Verify exception scope and approval&#39;
+        } else {
+            $held = $day -lt (30 + $x.days)
+        }
+    }
+    if ($cloud -and $handoff.Count) {
+        $message = switch ($day) {
+            0 { &#39;Notify manager of departure, groups and handoff&#39; }
+            23 { if ($held) { &#39;Exception schedule unverified&#39; } elseif (!$review.Count) { &#39;Seven days remaining&#39; } else { &#39;None&#39; } }
+            29 { if ($held) { &#39;Exception schedule unverified&#39; } elseif (!$review.Count) { &#39;Final reminder&#39; } else { &#39;None&#39; } }
+            default { &#39;None&#39; }
+        }
+    }
+    if ($cloud -and $null -ne $x -and $day -ge 23) { $message = &#39;Exception schedule unverified&#39; }
+    if ($review.Count) { $state = &#39;Manual review&#39; }
+    elseif ($held) { $state = &#39;Approved extension&#39; }
+    elseif ($day -ge 30) {
+        $state = if ($cloud) { &#39;Eligible for Entra soft deletion&#39; } else { &#39;Eligible for on-premises AD deletion&#39; }
+    }
+    [pscustomobject]@{
+        Employee = $Person.employeeId
+        Directory = $Person.directory
+        Day = $day
+        DayZeroControls = $access
+        OriginalGroups = $Person.groups
+        Manager = $Person.manager
+        DayZeroHandoff = $handoff
+        NotificationDue = $message
+        Retention = $state
+        Review = $review
+    }
+}</pre></details><details><summary>Eight regression tests · Lifecycle.Tests.ps1</summary><pre tabindex="0">Describe &#39;Departure decisions&#39; {
+    BeforeEach {
+        Set-StrictMode -Version Latest
+        $ErrorActionPreference = &#39;Stop&#39;
+        $root = Join-Path $PSScriptRoot &#39;..&#39;
+        . &quot;$root/src/Lifecycle.ps1&quot;
+        $cloud,$field = Get-Content &quot;$root/samples/departures.json&quot; -Raw | ConvertFrom-Json -DateKind String
+        $start = [datetimeoffset]$cloud.effective
+    }
+    It &#39;includes the manager handoff and original groups&#39; {
+        $r = Get-LifecyclePlan $cloud $start
+        if ($r.DayZeroHandoff.Count -ne 4 -or $r.OriginalGroups.Count -ne 2 -or $r.NotificationDue -notlike &#39;Notify*&#39;) {throw &#39;Handoff&#39;}
+    }
+    It &#39;keeps field access separate from mailbox delegation&#39; {
+        $r = Get-LifecyclePlan $field $start
+        if ($r.DayZeroHandoff.Count -or $r.DayZeroControls[-1] -notlike &#39;*2026-01-02&#39;) {throw &#39;AD&#39;}
+    }
+    It &#39;schedules both reminders and no extra day 27 reminder&#39; {
+        $actual = foreach($n in 23,27,29){(Get-LifecyclePlan $cloud $start.AddDays($n)).NotificationDue}
+        if (($actual -join &#39;/&#39;) -ne &#39;Seven days remaining/None/Final reminder&#39;) {throw &#39;Schedule&#39;}
+    }
+    It &#39;distinguishes day 30 outcomes&#39; {
+        $r = @( &amp; &quot;$root/Preview-Lifecycle.ps1&quot; | Where-Object Day -eq 30)
+        if ($r[0].Retention -notlike &#39;*Entra*&#39; -or $r[1].Retention -notlike &#39;*on-premises*&#39;) {throw &#39;Routes&#39;}
+    }
+    It &#39;defers only the scoped employee and expires at day 37&#39; {
+        $r = @( &amp; &quot;$root/Preview-Lifecycle.ps1&quot; -Extend | Where-Object Directory -eq Cloud)
+        if ($r[1].NotificationDue -ne &#39;Exception schedule unverified&#39; -or $r[2].NotificationDue -ne &#39;Exception schedule unverified&#39;) {throw &#39;Unverified reminder policy&#39;}
+        if ($r[3].Retention -ne &#39;Approved extension&#39; -or $r[4].Retention -notlike &#39;*Entra*&#39; -or $r[3].DayZeroControls.Count -ne 3) {throw &#39;Exception&#39;}
+    }
+    It &#39;flags exceptions without justification&#39; {
+        $cloud.extension = @{approved=$true;reason=&#39;&#39;;pullRequest=&#39;PR-1&#39;;days=10;employeeId=$cloud.employeeId}
+        if ((Get-LifecyclePlan $cloud $start.AddDays(30)).Retention -ne &#39;Manual review&#39;) {throw &#39;Scope&#39;}
+    }
+    It &#39;blocks delegation without a manager while preserving access removal&#39; {
+        $cloud.manager = $null
+        $r = Get-LifecyclePlan $cloud $start.AddDays(30)
+        if ($r.DayZeroHandoff.Count -or !$r.DayZeroControls.Count -or $r.Retention -ne &#39;Manual review&#39;) {throw &#39;Manager&#39;}
+    }
+    It &#39;rejects protected subjects&#39; {
+        $cloud.protected = $true
+        $msg = &#39;&#39;
+        try { Get-LifecyclePlan $cloud $start } catch { $msg=$_.Exception.Message }
+        if ($msg -ne &#39;Review identity and approval&#39;) {throw &#39;Protected&#39;}
+    }
+}</pre></details><details><summary>Synthetic employee profiles · departures.json</summary><pre tabindex="0">[
+  {
+    &quot;employeeId&quot;: &quot;worker-01&quot;,
+    &quot;directory&quot;: &quot;Cloud&quot;,
+    &quot;approved&quot;: true,
+    &quot;protected&quot;: false,
+    &quot;effective&quot;: &quot;2026-01-02T12:00:00Z&quot;,
+    &quot;manager&quot;: &quot;manager-09&quot;,
+    &quot;groups&quot;: [
+      &quot;Operations&quot;,
+      &quot;Planning&quot;
+    ],
+    &quot;owned&quot;: [
+      &quot;Distribution list / Operations&quot;,
+      &quot;SharePoint / Planning&quot;
+    ],
+    &quot;extension&quot;: null
+  },
+  {
+    &quot;employeeId&quot;: &quot;worker-02&quot;,
+    &quot;directory&quot;: &quot;Hybrid&quot;,
+    &quot;approved&quot;: true,
+    &quot;protected&quot;: false,
+    &quot;effective&quot;: &quot;2026-01-02T12:00:00Z&quot;,
+    &quot;manager&quot;: null,
+    &quot;groups&quot;: [
+      &quot;Field devices&quot;
+    ],
+    &quot;owned&quot;: [],
+    &quot;extension&quot;: null
+  }
+]</pre></details><details><summary>Source mapping and limitations · Engineering.md</summary><pre tabindex="0"># From termination to manager handoff
+
+The original Azure Automation runbooks separated Entra and on-premises AD. The reconstructed [planner](src/Lifecycle.ps1) reports intended controls for a synthetic employee. It never changes accounts, delegates resources or sends mail.
+
+| Operational step | Source reviewed | What to inspect |
+| --- | --- | --- |
+| Disable access | Invoke-TerminationAutomation and Invoke-LabNetworkTermination | The cloud workflow revokes sessions. AD receives a dated description. |
+| Keep teams working | Invoke-MailboxDelegation and Invoke-TerminationAutomation | Mailbox, OneDrive and owned resources appear alongside prior group memberships. |
+| Process retention | Invoke-TerminationRetentionLifecycle and Invoke-LabNetworkAccountDeletion | Compare reminders on days 23 and 29 with the directory-specific outcome on day 30. |
+
+## Compare the plans
+
+Run from this directory with PowerShell 7.5+.
+
+~~~powershell
+./Preview-Lifecycle.ps1 | Format-Table Employee,Day,NotificationDue,Retention
+./Preview-Lifecycle.ps1 -Extend | Format-Table Employee,Day,NotificationDue,Retention
+Invoke-Pester ./tests
+~~~
+
+The [sample](samples/departures.json) contains two independent identities. The lab assumes a seven-day extension approved before the first reminder. The hold applies only to the cloud example. It moves the simulated deletion review to day 37. The archive does not show what happened to reminders after exception approval. The model leaves that question open. The additional review gates for invalid exceptions and missing managers are illustrative safeguards. The planner uses elapsed UTC days, assumes approved inputs and does not verify actual completion, authenticate a PR or send reminders. Eligibility is a recommendation for review. See [retry controls](CONTROLS.md) for the separate failure simulation.
+
+## Reminder evidence
+
+The initial termination runbook wrote a termination date and two false sent flags. The lifecycle runbook used calendar days since that date. On or after day 23 and day 29 it checked each unsent notice separately and recorded successful sends. A missed run could trigger catch-up. Writing a fresh record would reset the flags, but the archive does not link that action to an exception. The planner shows scheduled milestones, not delivery history.</pre></details>
+</section><footer class="portfolioEnd"><span>Jacob Murphy · Cybersecurity Engineer</span><a href="#opening">Back to top ↑</a></footer></main>
 <script>
 'use strict';
 const $ = id => document.getElementById(id);
@@ -657,13 +855,17 @@ function nodeStatus(i,text,style=''){
 }
 function renderMilestone(day){
  const exception=$('exception').checked;
+ $('extraDay').hidden=!exception;
+ $('deadline').textContent=exception?'Deferred':'Deletion';
+ if(day==='37'&&!exception)day='30';
  document.querySelectorAll('[data-day]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.day===day)));
  $('resources').hidden=day!=='0';
  const copy={
  '0':['Manager notification · Day 0','Alex’s departure and resource handoff','The manager received a termination notice, a list of Alex’s group memberships and the scheduled deletion date. The email explained how to request more time. The workflow also handled these tasks.'],
- '23':['Manager reminder · Day 23','Seven days until scheduled deletion','The first reminder gave the manager a week to confirm access to the mailbox, files and shared resources and request more time if needed.'],
- '29':['Manager reminder · Day 29','Final reminder before deletion','The last reminder told the manager that deletion was scheduled for the next day. A request for more time still needed a duration and justification.'],
- '30':exception?['Exception list · Day 30','Deletion deferred','The approved exception covers today. The account stays disabled and deletion is deferred under the exception.']:['Scheduled action · Day 30','The disabled account reaches deletion','With no approved extension, the cloud account is soft-deleted in Entra ID. In the separate field tenant, deletion occurs in on-premises Active Directory. Both paths had a limited recovery window.']
+ '37':['Extension expires · Day 37','Review Alex’s account for deletion','The seven extra days have elapsed. Sign-in has stayed blocked. The model now marks Alex’s Entra account eligible for soft deletion. Confirm any remaining holds before proceeding.'],
+ '23':exception?['Approved extension · Day 23','Original reminder schedule under exception','The standard workflow checks for an unsent reminder on or after day 23. The archive does not show whether an exception changed that schedule.']:['Manager reminder · Day 23','Seven days until scheduled deletion','The first reminder gave the manager a week to confirm access to the mailbox, files and shared resources and request more time if needed.'],
+ '29':exception?['Approved extension · Day 29','Final reminder timing unverified','Day 29 is the standard final reminder. The archived runbook does not establish whether an extension reset it.']:['Manager reminder · Day 29','Final reminder before deletion','The last reminder told the manager that deletion was scheduled for the next day. A request for more time still needed a duration and justification.'],
+ '30':exception?['Exception list · Day 30','Deletion deferred','Alex stays disabled. The approved exception postpones deletion review for seven days. Select day 37 to see what happens next.']:['Scheduled action · Day 30','Alex reaches the scheduled deletion date','After required reviews, the cloud account is soft-deleted in Entra ID. Field accounts follow a separate path through on-premises Active Directory. Both paths had a limited recovery window.']
  }[day];
  $('letterType').textContent=copy[0];$('subjectLine').textContent=copy[1];$('letterText').textContent=copy[2];
 }

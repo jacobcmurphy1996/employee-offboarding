@@ -20,6 +20,8 @@ I also corrected missing identity attributes and set up Azure alerts to open tic
 
 ## Technical evidence
 
+**[Explore the offline lab and eight regression tests](Engineering.md)**
+
 | What to inspect | Where to find it |
 | --- | --- |
 | How the workflow recovers from a failed step | [Standalone PowerShell model](Offboarding.ps1) |
