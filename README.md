@@ -1,8 +1,8 @@
 # Employee offboarding with PowerShell and Microsoft Entra ID
 
-When employees left, managers often needed helpdesk support to access mailboxes, retrieve files or take over distribution lists. **I automated both account shutdown and the handoff to the manager**, eliminating routine follow-up tickets for those requests.
+Managers used to open helpdesk tickets to retrieve files, access a departing employee’s mailbox or take over a distribution list. **I automated those handoffs alongside access removal**, so teams could keep working without waiting for routine reassignment requests.
 
-The two tenants covered roughly **8,000 accounts**. About **4,000 member accounts** were in scope for the manager handoff.
+The two identity environments covered roughly **8,000 accounts** in total. The resource handoff applied to about **4,000 member accounts**. The walkthrough shows how I handled incomplete access removal and gave managers time to transfer work.
 
 **[Launch the interactive demo](https://jacobcmurphy1996.github.io/employee-offboarding/)** · 1 minute · [My role](#my-role) · [Technical evidence](#technical-evidence)
 
