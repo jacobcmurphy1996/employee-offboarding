@@ -1,25 +1,37 @@
-# Automated employee offboarding and manager handoff
+# Employee offboarding with PowerShell and Microsoft Entra ID
 
-I built a PowerShell workflow that disabled departing employees’ accounts and gave their managers access to mailboxes and OneDrive files. It also transferred ownership of groups and SharePoint sites, eliminating routine helpdesk tickets for those handoffs.
+When employees left, managers often needed helpdesk support to access mailboxes, retrieve files or take over distribution lists. **I automated both account shutdown and the handoff to the manager**, eliminating routine follow-up tickets for those requests.
 
-The workflow covered two tenants with roughly **8,000 accounts** across Microsoft Entra ID and on-premises Active Directory. About **4,000 member accounts** were in scope for the manager handoff.
+The two tenants covered roughly **8,000 accounts**. About **4,000 member accounts** were in scope for the manager handoff.
 
-**[Try the one-minute demo](https://jacobcmurphy1996.github.io/employee-offboarding/)** · [PowerShell model](Offboarding.ps1) · [Control evidence](CONTROLS.md)
+**[Launch the interactive demo](https://jacobcmurphy1996.github.io/employee-offboarding/)** · 1 minute · [My role](#my-role) · [Technical evidence](#technical-evidence)
 
-## What to try in the demo
+## Walkthrough
 
-Follow Alex’s departure in a simulated environment. Sign-in is blocked, but group removal fails. Retry that step, verify that a second run makes no duplicate changes, then see what Alex’s manager receives before the 30-day deletion deadline.
+1. Follow Alex’s departure and see why blocking sign-in still leaves group memberships to resolve.
+2. Retry the failed step and run the workflow again to check for duplicate changes.
+3. Explore the manager handoff, reminders on days 23 and 29, and the day 30 outcome with and without an approved extension.
 
-- [Manager handoff](https://jacobcmurphy1996.github.io/employee-offboarding/#impact) covers reminders on days 23 and 29, deletion on day 30 and a reviewed extension.
-- [Account quality](https://jacobcmurphy1996.github.io/employee-offboarding/#quality) shows how a seven-day grace period accommodated onboarding delays before missing attributes triggered a ticket.
-- [Architecture](https://jacobcmurphy1996.github.io/employee-offboarding/#architecture) explains why cloud-only and synchronized accounts needed different paths.
+## My role
 
-## Verify locally
+I configured separate Azure Automation Hybrid Runbook Workers for cloud-only and synchronized accounts. The workflow disabled access in Microsoft Entra ID or on-premises Active Directory. For licensed employees, it delegated mailbox and OneDrive access and transferred ownership of groups and SharePoint sites.
 
-Open `index.html` directly in a browser. To test the standalone model in PowerShell 7, run
+I also corrected missing identity attributes and set up Azure alerts to open tickets for accounts still missing required information after the onboarding grace period.
+
+## Technical evidence
+
+| What to inspect | Where to find it |
+| --- | --- |
+| How the workflow recovers from a failed step | [Standalone PowerShell model](Offboarding.ps1) |
+| How the model handles ambiguous identities and retained licenses | [Control evidence](CONTROLS.md) |
+| How the two identity environments differ | Open **Architecture** in the demo and inspect the sanitized runbook excerpts. |
+
+## Run locally
+
+Download [index.html](index.html) and open it in a browser. The demo uses fictional records and runs offline. The separate PowerShell model operates in memory without changing any accounts.
+
+To verify the model with PowerShell 7, run the following command from the repository directory.
 
 ```powershell
 pwsh -NoProfile -File ./Offboarding.ps1 -Verify
 ```
-
-The browser uses synthetic records and JavaScript. Selected sanitized PowerShell excerpts illustrate the original implementation. The standalone model exercises approval, identity matching and recovery in memory. Neither simulation connects to a tenant or changes real accounts.

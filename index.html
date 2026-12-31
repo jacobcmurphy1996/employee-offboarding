@@ -7,7 +7,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <title>Jacob Murphy — Cybersecurity Engineer</title>
 <style>
-:root{--ink:#102c30;--muted:#486064;--paper:#f7f6ef;--line:#d9ded6;--deep:#092e32;--lime:#cbf77b;--green:#126250}
+:root{--ink:#102c30;--muted:#486064;--paper:#f7f6ef;--line:#d9ded6;--deep:#092e32;--lime:#74efd1;--green:#126250}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:8px}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.53 "Segoe UI",Arial,sans-serif}
@@ -23,18 +23,18 @@ a{color:inherit;text-underline-offset:4px}
 nav a{text-decoration:none;color:#e2efeb}
 nav a:hover{text-decoration:underline}
 :focus-visible{outline:3px solid #d4882d;outline-offset:5px}
-label,.meta,.num,.pill,.tag{font:600 12px/1.4 Consolas,monospace;text-transform:uppercase;letter-spacing:1.5px}
+label,.meta,.num,.pill,.tag{font:600 12px/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:1.5px}
 .pill,.tag{border-radius:50px;letter-spacing:.6px;padding:6px 12px;white-space:nowrap}
 .pill{border:1px solid #71948b;color:var(--lime);font-size:11px}
 .hero .wrap{display:grid;grid-template-columns:55% 45%;align-items:center;padding:54px 0 62px}
 .hero .meta{color:var(--lime)}
 h1,h2,h3,p{margin:0}
-h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.045em;line-height:1.07}
+h1,h2{font-family:system-ui;font-weight:400;letter-spacing:-.045em;line-height:1.07}
 h1{font-size:clamp(46px,5.2vw,76px);margin:16px 0 20px}
 em{color:var(--lime)}
 .hero p{font-size:clamp(17px,1.42vw,20px);max-width:550px;line-height:1.55;color:#d1e4e0}
 .art{width:100%;display:block}
-.cta,button{display:inline-flex;align-items:center;justify-content:center;gap:18px;min-height:48px;border-radius:8px;border:0;padding:13px 21px;font:600 16px/1.4 "Segoe UI",sans-serif;cursor:pointer;text-decoration:none;transition:background .15s}
+.cta,button{display:inline-flex;align-items:center;justify-content:center;gap:18px;min-height:48px;border-radius:8px;border:0;padding:13px 21px;font:600 16px/1.4 system-ui;cursor:pointer;text-decoration:none;transition:background .15s}
 .cta{margin-top:28px;background:var(--lime);color:#102e27}
 .cta:hover{background:#e1ffa6}
 button{background:var(--deep);color:white}
@@ -54,7 +54,7 @@ label{display:block;letter-spacing:.7px;margin-bottom:4px}
 select{font:inherit;font-size:15px;background:white;color:var(--ink);border:1px solid #adbbb0;padding:9px;border-radius:7px;max-width:100%}
 .grid{display:grid;grid-template-columns:56% 44%}
 .steps{padding:12px 28px}
-.row{min-height:59px;border-bottom:1px solid #e6eae6;gap:12px}
+.row{min-height:59px;border-bottom:1px solid #30465b;gap:12px}
 .row:last-child{border:0}
 .num{color:#667b7e;font-size:13px}
 .row strong{font-size:16px;font-weight:600}
@@ -72,7 +72,7 @@ details{border-top:1px solid var(--line);padding:17px 28px}
 details p,details ol{margin:12px 0 0}
 li{margin:4px 0;font-size:15px}
 .caption{margin:15px 0 0}
-#about{border-top:1px solid #cbd5cb}
+#about{border-top:1px solid #30465b}
 .notes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:36px;margin-top:28px}
 .notes h3{font-size:20px}
 #evidence{padding-top:0}
@@ -99,9 +99,9 @@ section{padding:36px 0}.notes{grid-template-columns:1fr}.bar,aside,details{paddi
 .sourcebar{margin:20px 0}
 #origin{margin-top:22px}
 .piece{padding:0}
-.filename{margin:16px 0 0;background:#163e40;color:#bcdbd2;padding:12px 15px;font:14px Consolas,monospace;border-radius:10px 10px 0 0;overflow-wrap:anywhere}
+.filename{margin:16px 0 0;background:#163e40;color:#bcdbd2;padding:12px 15px;font:14px ui-monospace,monospace;border-radius:10px 10px 0 0;overflow-wrap:anywhere}
 #source pre{white-space:pre-wrap;background:#092e32;color:#e8f6f2;border-radius:0 0 10px 10px;margin:0 0 15px;padding:12px 0;max-height:480px;overflow:auto;tab-size:4}
-#source code{background:none;padding:0;font:14px/1.7 Consolas,monospace}
+#source code{background:none;padding:0;font:14px/1.7 ui-monospace,monospace}
 .srcLine{display:block;padding:0 14px 0 52px;position:relative;min-height:1.7em}
 .srcLine:hover{background:#205054}
 .srcLine i{position:absolute;left:0;text-align:right;width:40px;color:#abd689;font-style:normal;user-select:none}
@@ -115,9 +115,9 @@ section{padding:36px 0}.notes{grid-template-columns:1fr}.bar,aside,details{paddi
 .metric{padding:0 18px;border-left:1px solid #ffffff29}
 .metric:first-child{border:0}
 .metric small,.metric span{display:block;color:#c2dcda;font-size:14px}
-.metric strong{font:600 24px/1.45 "Segoe UI",sans-serif}
-.metric[data-tone="ok"] strong{color:#cbf77b}
-.metric[data-tone="alert"] strong{color:#ffcd85}
+.metric strong{font:600 24px/1.45 system-ui}
+.metric[data-tone="ok"] strong{color:#74efd1}
+.metric[data-tone="alert"] strong{color:#ffcf8d}
 .metric[data-tone="error"] strong{color:#ffad9e}
 .metric span{font-size:13px}
 .casefoot{background:#f1f5ed;border-bottom:1px solid var(--line);padding:10px 28px;font-size:14px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
@@ -133,7 +133,7 @@ section{padding:36px 0}.notes{grid-template-columns:1fr}.bar,aside,details{paddi
 .node svg{width:25px;height:25px;margin-bottom:4px;color:var(--green)}
 .node[aria-pressed=true]{background:var(--deep);color:white;border-color:var(--deep)}
 .node[aria-pressed=true] svg{color:var(--lime)}
-.node .tag{margin:4px 0 0;white-space:normal;text-transform:none;font:600 12px/1.35 "Segoe UI",sans-serif;padding:4px 9px}
+.node .tag{margin:4px 0 0;white-space:normal;text-transform:none;font:600 12px/1.35 system-ui;padding:4px 9px}
 .node:nth-child(-n+3){grid-row:2}
 .node:nth-child(n+4){grid-column:4}
 .node:nth-child(4){grid-row:1}.node:nth-child(5){grid-row:2}.node:nth-child(6){grid-row:3}
@@ -162,7 +162,7 @@ nav{gap:10px;font-size:14px}
 }
 @media(max-width:720px){nav{flex-wrap:wrap;justify-content:flex-start;column-gap:15px}nav a{font-size:13px}.node:nth-child(n+4){width:86%}.node:nth-child(n+4)::before{left:calc(25px - 16.3%);width:calc(16.3% - 25px)}.node .tag{max-width:100px}.metric{padding:0 6px}}
 
-.hero .previewNote{font:15px/1.5 "Segoe UI",sans-serif;color:#bfdbd4;margin-top:13px}
+.hero .previewNote{font:15px/1.5 system-ui;color:#bfdbd4;margin-top:13px}
 #tour{background:var(--lime);color:var(--deep)}
 #tour:hover{background:#e0ffab}
 #demo:focus{outline:none}#demo .demo{margin-top:18px}.route b{font-weight:inherit}
@@ -171,7 +171,7 @@ nav{gap:10px;font-size:14px}
 .route li{flex:1;border-top:3px solid #cdd6ce;color:#52675e;font-weight:600;padding-top:8px;margin:0;line-height:1.3}
 .route li[aria-current=step]{border-color:#126250;color:#075341}
 .route li.past{border-color:#88b699}
-.route span{margin-right:6px;font:600 13px Consolas,monospace}
+.route span{margin-right:6px;font:600 13px ui-monospace,monospace}
 #demo .actions{padding-top:14px}
 #demo aside{padding:22px}
 #demo h3{margin:6px 0 8px}
@@ -219,7 +219,7 @@ nav{gap:10px;font-size:14px}
 .lesson{display:flex;align-items:center;justify-content:space-between;gap:24px;background:var(--deep);color:white;border-radius:14px;padding:24px 28px}
 .lesson p{color:#d1e4e0;max-width:630px}.lesson .meta{color:var(--lime)}
 .impactLink,#tour,#demo #run:not(:disabled),#mapRun:not(:disabled){
- background:#c4fa68;color:#092e32;font-weight:700;border:2px solid #103e36;
+ background:#74efd1;color:#092e32;font-weight:700;border:2px solid #103e36;
  box-shadow:0 4px 0 #103e36,0 5px 12px #092e3217;min-height:52px;
 }
 .impactLink,#tour{border-color:transparent;box-shadow:0 4px 0 #6caa52}
@@ -232,7 +232,7 @@ nav{gap:10px;font-size:14px}
 #demo .actions{align-items:center;gap:12px}
 #demo #run,.primaryAction{width:100%;max-width:290px}
 .primaryAction{display:grid;gap:7px}
-#nextCue,.mapCue{font:700 12px/1.35 "Segoe UI",sans-serif;color:#165747;letter-spacing:.7px;text-transform:uppercase}
+#nextCue,.mapCue{font:700 12px/1.35 system-ui;color:#165747;letter-spacing:.7px;text-transform:uppercase}
 .mapCue{display:block;margin-top:3px}
 #demo .reset{font-size:14px;padding:6px 3px}
 #demo aside{padding:19px 22px}
@@ -278,64 +278,91 @@ nav{gap:10px;font-size:14px}
 #mailStory h3{font-size:21px}
 #resources{padding-left:18px;margin:10px 0 0}
 #extension{padding:16px 0 0;margin-top:14px}
-.exception{display:flex;align-items:center;gap:10px;cursor:pointer;letter-spacing:0;text-transform:none;font:600 16px "Segoe UI",sans-serif;margin:14px 0}
+.exception{display:flex;align-items:center;gap:10px;cursor:pointer;letter-spacing:0;text-transform:none;font:600 16px system-ui;margin:14px 0}
 .exception input{height:20px;width:20px;accent-color:var(--green)}
 #tenantPaths{margin-bottom:50px;scroll-margin:22px}
 .flowStart{margin-top:20px;background:var(--deep);color:var(--lime);text-align:center;padding:16px;border-radius:12px;font-weight:600}
 .paths p+p{margin-top:14px}.paths h3{font-size:21px}
-#impact .impactLink{background:#c4fa68}
+#impact .impactLink{background:#74efd1}
 @media(max-width:850px){.scope>div{align-items:start;flex-direction:column;gap:4px}.paths article{padding:17px}}
 @media(max-width:680px){.milestones{grid-template-columns:1fr 1fr}.paths{grid-template-columns:1fr}.handoff{padding:14px}.scope b{font-size:28px}.scope span{font-size:14px}.milestones button{padding:10px}.impactLink{white-space:normal}}
+body{margin:0;background:#081724;color:#eff6ff;font:16px/1.55 system-ui;--accent:#74efd1}
+main{width:92%;max-width:1152px;margin:auto;padding:0 0 64px;box-sizing:border-box}
+.wrap{width:100%}
+header.portfolio{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 25px;padding:20px 0;border-bottom:1px solid #30465b;background:transparent;letter-spacing:normal;color:#f1f6fa;font:700 17px/1.5 system-ui}
+.portfolio nav{display:flex;flex-wrap:wrap;gap:8px 19px;font:600 14px/1.5 system-ui}
+.portfolio a,.introLink{color:var(--accent);text-decoration:none}
+.portfolio a:hover,.introLink:hover{text-decoration:underline}
+.portfolio b:before{display:inline-block;content:"";width:9px;height:9px;margin-right:10px;border-radius:100%;background:var(--accent);box-shadow:0 0 12px #74efd180}
+#opening{margin:0;padding:clamp(26px,4vw,48px) 0 12px;background:none;border:0}
+#opening small{font:700 13px/1.5 monospace;letter-spacing:.09em;color:var(--accent)}
+#opening h1{font:700 clamp(35px,4.8vw,60px)/1.07 system-ui;letter-spacing:-.045em;color:#eff6ff;max-width:24ch;margin:14px 0 18px}
+#opening p{font:400 17px/1.55 system-ui;max-width:74ch;color:#c1d1df;margin:0 0 18px}
+#opening button,#opening button#tour{display:inline-flex;align-items:center;gap:12px;margin:0 15px 0 0;padding:13px 19px;min-height:48px;font:700 16px/1.4 system-ui;background:var(--accent);color:#06241f;border:0;border-radius:9px;cursor:pointer;box-shadow:none}
+#opening button:hover,#opening button#tour:hover{background:white}
+#opening .introLink{display:inline-block;padding:9px 0;font:600 15px/1.5 system-ui}
+#opening .duration{font:400 14px/1.5 system-ui;margin:12px 0 0;color:#abc1d5}
+#server,#casehead{margin-top:26px}
+h2{font:700 clamp(26px,3vw,38px)/1.1 system-ui;letter-spacing:-.035em}
+@media(max-width:630px){header.portfolio{padding:14px 0}.portfolio nav{gap:6px 14px;font-size:13px}#opening p{font-size:16px}#opening button{max-width:100%}#opening .duration{margin-top:5px}}
+:root{--ink:#eff6ff;--muted:#c1d1df;--paper:#081724;--line:#30485f;--deep:#11293d;--lime:#74efd1;--green:#74efd1}
+.demo,.map,.guardrail,.handoff,.paths article,#source[open],.lesson,.lookup pre,.access,.flowStart{background:#102639;border-color:var(--line);box-shadow:none}
+.bar,.toolbar,.focusInfo,.casefoot,#mailStory,.answer,#demo .outcome{background:#152f45;color:var(--ink)}
+aside,#source pre,pre,select{background:#061421;color:#edf6ff;border-color:#44617a}
+.filename,.avatar,.tag,code{background:#213c53;color:#d2e7f6}
+pre code{background:transparent;color:inherit}
+.srcLine i,.meta,.metric[data-tone="ok"] strong{color:var(--green)}
+.num,.route li,.metric small,.metric span,.node:nth-child(-n+2)::after,.node:nth-child(n+4)::before{color:#aec6d9}
+.route li{border-color:var(--line)}.route li[aria-current=step],.route li.past,.row:has(.busy) .num{color:var(--green);border-color:var(--green)}
+.scope b{font:700 34px system-ui}.reset:hover{background:#244661}
+.examples button,.node,.milestones button{background:#132c42;border-color:#42617a;color:var(--ink)}
+.examples button:hover,.node:hover,.milestones button:hover,.srcLine:hover{background:#244661}
+.node[aria-pressed=true],.milestones button[aria-pressed=true],.examples button[aria-pressed=true]{color:var(--green);background:#0d403d;border-color:var(--green)}
+#demo #run:not(:disabled),#mapRun:not(:disabled),.impactLink,#impact .impactLink{background:var(--green);color:#06241f;border:0;box-shadow:none}
+#demo #run:not(:disabled):hover,#mapRun:not(:disabled):hover,.impactLink:hover{background:white}
+#demo #run:disabled,#mapRun:disabled{background:#324d63;color:#ccdfef}
+#nextCue,.mapCue,main a{color:var(--green)}
+.done{background:#103e3c;color:#74efd1}.warn,.answer.ticket{background:#46361f;color:#ffcf8d}.bad{background:#502b35;color:#ffbcb5}.busy{color:#b5edff;background:#19405a}
+button,select{font-family:system-ui}
+footer .wrap{width:92%}
+/* Shared portfolio design */
+:root{--page:#081724;--panel:#102639;--raised:#16334b;--edge:#30465b;--copy:#c1d1df;--secondary:#abc1d5;--heading:#eff6ff;--accent:#74efd1;--onaccent:#06241f;--selected:#0d403d;--attention:#ffcf8d;--error:#ffad9e;--code:#061421}
+body{color:var(--heading);background:var(--page);font:16px/1.55 system-ui}
+main p,main .lede,main .lesson p,main .focusInfo p{color:var(--copy);font:400 16px/1.55 system-ui}
+main .note,main .caption,main .num{color:var(--secondary);font:400 14px/1.5 system-ui}
+main .meta,main small:not(.metric small),.portfolioMark{font:700 12px/1.55 monospace;letter-spacing:.09em;color:var(--accent);text-transform:uppercase}
+main h2{font:700 clamp(26px,3vw,38px)/1.1 system-ui;letter-spacing:-.035em}
+main h3,#server h3,.inspect h3,.zoneInfo h3{font:700 22px/1.2 system-ui;letter-spacing:-.025em}
+main a,summary,button.minor,button.sub,.reset{color:var(--accent);font-weight:650}
+main a:hover,summary:hover,button.minor:hover,button.sub:hover,.reset:hover{color:var(--heading)}
+main article,main aside,main .demo,main .handoff,main .guardrail,main .map,main .inspect,main .zoneInfo,main .rail,main .paths article,main details{background:var(--panel);border:1px solid var(--edge);border-radius:15px;box-shadow:none}
+main .notes article,main .impactGrid article{padding:17px}
+main .bar,main #casehead,main .toolbar,main .casefoot,main .focusInfo,main #mailStory,main .secure,main .hint,main .answer{background:var(--raised);border-color:var(--edge)}
+main .receipt,main pre,main #source pre,main .lookup pre,main #code pre,main .log code{background:var(--code);color:var(--heading);font:14px/1.55 ui-monospace,ui-monospace,monospace}
+main .receipt,main pre{border-radius:10px}
+main select,#server select{background:var(--code);color:var(--heading);border:1px solid #52718a;border-radius:9px;font:500 15px system-ui}
+button,input,select{accent-color:var(--accent)}
+button,main .primary{border-radius:9px;font-family:system-ui}
+#go,#next:not(.restart),#follow,#zoneNext,#allow,#block,#save,.export:not(.sub),main .primary,#demo #run:not(:disabled),#mapRun:not(:disabled),.impactLink,#impact .impactLink{background:var(--accent);color:var(--onaccent);font-weight:700;border:0;box-shadow:none}
+main button.choice,main .diagram button,main .tree button,main .node,main .examples button,main .milestones button{background:var(--raised);color:var(--heading);border:1px solid #52718a;border-radius:9px}
+main button.choice:hover,main .diagram button:hover,main .tree button:hover,main .node:hover,main .examples button:hover,main .milestones button:hover{border-color:var(--accent);background:#214862}
+main button[aria-pressed=true],main .diagram button[aria-pressed=true],main .tree button[aria-pressed=true],main .node[aria-pressed=true],main .examples button[aria-pressed=true],main .milestones button[aria-pressed=true]{background:var(--selected);color:var(--accent);border-color:var(--accent)}
+main button.choice.miss,main .hint{border-color:var(--attention)}
+main .bad,main .metric[data-tone=error] strong{color:var(--error)}main .warn,main .metric[data-tone=alert] strong,#warning,#status:not(.pass){color:var(--attention)}
+main button:disabled:not([aria-pressed=true]),#demo #run:disabled,#mapRun:disabled{background:var(--edge);color:var(--copy);opacity:1}
+main button:not(.minor,.sub,.choice,.reset):not(:disabled):not([aria-pressed]):hover,main .primary:hover{filter:brightness(1.12)}
+main :focus-visible{outline:3px solid var(--attention);outline-offset:3px}
+#opening+section,#casehead{margin:30px 0 16px;padding-top:0}
+#casehead{padding:12px 17px}
+main footer.portfolioEnd{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap;margin-top:38px;padding:20px 0 0;border-top:1px solid var(--edge);background:transparent;color:var(--secondary);font:14px system-ui}
+@media(max-width:740px){main article,main .notes article,main .impactGrid article{padding:15px}main h3,#server h3,.inspect h3,.zoneInfo h3{font-size:20px}}
 </style></head>
 <body id="top">
-<header><div class="wrap">
-<div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M2 3h32v19L18 34 2 22Z" fill="#cbf77b"/><path d="M7 19l4 3 3-2V10M19 22V11l5 5 5-5v10" fill="none" stroke="#092e32" stroke-width="2.6"/></svg>Jacob Murphy</div>
-<nav aria-label="Portfolio"><a href="#demo">Offboarding demo</a><a href="#impact">Manager handoff</a><a href="#architecture">Architecture</a><a href="#evidence">Technical notes</a></nav>
-<span class="pill">Interactive demo</span>
-</div></header>
-<main>
-<div class="hero"><div class="wrap"><div>
-<div class="meta">Cybersecurity engineer</div>
-<h1>When someone leaves,<br><em>who takes over?</em></h1>
-<p>I’m Jacob Murphy. I automated offboarding so managers could take over mailboxes, files and groups without opening a second helpdesk ticket. In this demo, fix a failed group removal and see what the manager receives.</p>
-<button type="button" id="tour" class="cta">Start guided demo <span aria-hidden="true">↓</span></button> <a href="#source" class="jump">View PowerShell</a>
-<p class="previewNote">About 1 minute · The demo pauses twice. Follow the green buttons.</p>
-</div>
-<svg class="art" viewBox="0 0 500 360" aria-hidden="true">
-<defs>
-<pattern id="dots" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1" fill="#72bcb0" opacity=".38"/></pattern>
-<clipPath id="photo"><rect x="20" y="55" width="110" height="128" rx="8"/></clipPath>
-</defs>
-<rect x="20" width="470" height="360" fill="url(#dots)"/>
-<g fill="none" stroke="#3f7974" stroke-width="1.5">
-<circle cx="257" cy="177" r="160" stroke-dasharray="5 6"/><circle cx="257" cy="177" r="133"/>
-<path d="M20 190h72l46 46h243l46-46h62M133 70H72l-27 27H18M307 84h89l28-28h50M250 310h168l32-32h37"/>
-</g>
-<g fill="#82cab7"><circle cx="20" cy="190" r="4"/><circle cx="72" cy="70" r="4"/><circle cx="473" cy="56" r="4"/><circle cx="418" cy="310" r="4"/></g>
-<g transform="translate(114 57) rotate(-9 140 119)">
-<rect x="8" y="15" width="278" height="237" rx="20" fill="#032125"/>
-<rect width="278" height="237" rx="20" fill="#f3f4e6"/>
-<path d="M0 40V19Q0 0 20 0H258Q278 0 278 19V40Z" fill="#82cabb"/>
-<rect x="107" y="14" width="64" height="11" rx="5" fill="#183c3c"/>
-<g clip-path="url(#photo)">
-<rect x="20" y="55" width="110" height="128" fill="#b9d9cc"/>
-<circle cx="74" cy="105" r="41" fill="#d4ea9c"/>
-<path d="M30 190q3-45 44-45t48 45" fill="#205952"/>
-<path d="M63 124v22l12 15 13-15v-27" fill="#b87451"/>
-<path d="M52 96q-5 39 22 42 21-1 23-32l-7-20-33-2" fill="#e9a678"/>
-<path d="M51 113Q31 73 64 71q21-17 34 8 12 7 0 30l-8-16q-7 8-34 7Z" fill="#102f31"/>
-<path d="M63 111h3m17 0h3m-16 14q5 4 10 0" stroke="#482f26" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-<path d="M54 149l8-7 13 17 14-17 8 8-22 33Z" fill="#f5f6e8"/>
-</g>
-<g fill="#173f3c" font-family="Segoe UI,Arial"><text x="146" y="75" font-size="10" letter-spacing="1.5">EMPLOYEE</text><text x="146" y="102" font-size="22" font-weight="700">Alex</text><text x="146" y="125" font-size="22" font-weight="700">Morgan</text><text x="146" y="150" font-size="14">Finance</text></g>
-<path d="M22 208h167" stroke="#234a47" stroke-width="18" stroke-dasharray="2 3 4 1 1 4 3 4 1 2 5 2"/>
-</g>
-<g transform="translate(378 232)"><circle r="66" fill="#092e32"/><circle r="57" fill="#cbf77b"/>
-<path d="M-18 0v-11a18 18 0 0 1 36 0V0" stroke="#103838" stroke-width="7" fill="none"/>
-<rect x="-27" y="-4" width="54" height="42" rx="8" fill="#103838"/><circle cy="12" r="5" fill="#cbf77b"/><path d="M0 14v10" stroke="#cbf77b" stroke-width="5"/></g>
-<path fill="#cbf77b" d="M80 260l4 14 14 4-14 4-4 14-4-14-14-4 14-4ZM378 17l3 11 11 3-11 3-3 11-3-11-11-3 11-3Z"/>
-</svg></div></div>
-<section id="demo" class="wrap" tabindex="-1" aria-label="Guided employee offboarding">
+<main><header class="portfolio"><b>Jacob Murphy</b><nav aria-label="Project"><a href="#demo">Walkthrough</a><a href="#impact">Manager handoff</a><a href="#architecture">Architecture</a><a href="#source">PowerShell</a></nav></header>
+<section id="opening"><small>IDENTITY / EMPLOYEE OFFBOARDING</small><h1>When someone leaves, who takes over?</h1>
+<p>I automated account shutdown and manager handoffs across two Microsoft 365 environments. Follow a failed group removal, recover safely and see how the manager gets access to the work the employee left behind.</p>
+<button id="tour">Start offboarding ↓</button><a class="introLink" href="#impact">Explore the handoff</a>
+<p class="duration">1 minute · Interactive simulation · Fictional data</p></section><section id="demo" class="wrap" tabindex="-1" aria-label="Guided employee offboarding">
 <div class="meta">Part 1 · Remove access · Fictional employee</div>
 <h2>Alex’s last day in Finance</h2>
 <ol class="route" id="route" aria-label="Guided demo progress"><li><span>01</span>Watch the failure</li><li><span>02</span>Retry safely</li><li><span>03</span><b>Verify the result</b></li></ol>
@@ -484,7 +511,7 @@ $result.OwnedGroupsReassigned.Add($entry)</code></pre><p><b>Invoke-LabNetworkTer
 <a href="Offboarding.ps1" download>Download PowerShell source</a> <a href="#source">Read code on this page</a>
 <a href="CONTROLS.md">Read the control evidence</a></details>
 </section>
-</main><footer><div class="wrap"><span>Jacob Murphy &nbsp; · &nbsp; Cybersecurity Engineer</span><a href="#top">Back to top ↑</a></div></footer>
+<footer class="portfolioEnd"><span>Jacob Murphy · Cybersecurity Engineer</span><a href="#opening">Back to top ↑</a></footer></main>
 <script>
 'use strict';
 const $ = id => document.getElementById(id);
