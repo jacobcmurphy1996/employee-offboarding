@@ -1,12 +1,14 @@
-# Employee offboarding across Microsoft Entra ID and Active Directory
+# Automated employee offboarding and manager handoff
+
+I built a PowerShell workflow that disabled departing employees’ accounts and gave their managers access to mailboxes and OneDrive files. It also transferred ownership of groups and SharePoint sites, eliminating routine helpdesk tickets for those handoffs.
+
+The workflow covered two tenants with roughly **8,000 accounts** across Microsoft Entra ID and on-premises Active Directory. About **4,000 member accounts** were in scope for the manager handoff.
 
 **[Try the one-minute demo](https://jacobcmurphy1996.github.io/employee-offboarding/)** · [PowerShell model](Offboarding.ps1) · [Control evidence](CONTROLS.md)
 
-What happens if sign-in is blocked but 14 group memberships remain? Follow Alex’s departure, retry the failed step and run the workflow again to check for duplicate changes. Then see how the manager takes over mail, files and group ownership before deletion.
+## What to try in the demo
 
-## What I built
-
-I automated offboarding across two tenants with roughly 8,000 accounts in total. About 4,000 member accounts were in scope for the manager handoff. Delegating access during offboarding eliminated routine follow-up tickets for mailbox access and resource ownership.
+Follow Alex’s departure in a simulated environment. Sign-in is blocked, but group removal fails. Retry that step, verify that a second run makes no duplicate changes, then see what Alex’s manager receives before the 30-day deletion deadline.
 
 - [Manager handoff](https://jacobcmurphy1996.github.io/employee-offboarding/#impact) covers reminders on days 23 and 29, deletion on day 30 and a reviewed extension.
 - [Account quality](https://jacobcmurphy1996.github.io/employee-offboarding/#quality) shows how a seven-day grace period accommodated onboarding delays before missing attributes triggered a ticket.
