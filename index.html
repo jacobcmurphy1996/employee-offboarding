@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Jacob Murphy — Cybersecurity Engineer</title>
+<style>
+:root{--ink:#102c30;--muted:#486064;--paper:#f7f6ef;--line:#d9ded6;--deep:#092e32;--lime:#cbf77b;--green:#126250}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:8px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.53 "Segoe UI",Arial,sans-serif}
+.wrap{width:min(1152px,89%);margin:auto}
+header,.hero{background:var(--deep);color:white}
+header .wrap,nav,.brand,.bar,.person,.row,.actions,footer .wrap{display:flex;align-items:center;gap:18px}
+header .wrap,.bar,footer .wrap{justify-content:space-between}
+header .wrap{height:79px;border-bottom:1px solid #ffffff25}
+.brand{font-weight:650;font-size:21px;letter-spacing:-.7px;gap:12px}
+.brand svg{width:34px}
+nav{font-size:15px;gap:28px}
+a{color:inherit;text-underline-offset:4px}
+nav a{text-decoration:none;color:#e2efeb}
+nav a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid #d4882d;outline-offset:5px}
+label,.meta,.num,.pill,.tag{font:600 12px/1.4 Consolas,monospace;text-transform:uppercase;letter-spacing:1.5px}
+.pill,.tag{border-radius:50px;letter-spacing:.6px;padding:6px 12px;white-space:nowrap}
+.pill{border:1px solid #71948b;color:var(--lime);font-size:11px}
+.hero .wrap{display:grid;grid-template-columns:55% 45%;align-items:center;padding:54px 0 62px}
+.hero .meta{color:var(--lime)}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.045em;line-height:1.07}
+h1{font-size:clamp(46px,5.2vw,76px);margin:16px 0 20px}
+em{color:var(--lime)}
+.hero p{font-size:clamp(17px,1.42vw,20px);max-width:550px;line-height:1.55;color:#d1e4e0}
+.art{width:100%;display:block}
+.cta,button{display:inline-flex;align-items:center;justify-content:center;gap:18px;min-height:48px;border-radius:8px;border:0;padding:13px 21px;font:600 16px/1.4 "Segoe UI",sans-serif;cursor:pointer;text-decoration:none;transition:background .15s}
+.cta{margin-top:28px;background:var(--lime);color:#102e27}
+.cta:hover{background:#e1ffa6}
+button{background:var(--deep);color:white}
+button:hover{background:#1a5857}
+button:disabled{opacity:.65;cursor:wait}
+.meta{color:var(--green)}
+section{padding:48px 0}#demo{padding-top:32px}
+h2{font-size:clamp(35px,3.7vw,54px);margin:12px 0 16px}
+.lede{font-size:19px;color:var(--muted);max-width:840px}
+.demo{margin-top:32px;background:white;border:1px solid #d5dbd2;border-radius:18px;box-shadow:0 8px 22px #10332e09;overflow:hidden}
+.bar{background:#edf1e7;padding:19px 28px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.person{gap:13px}
+.avatar{font-weight:650;background:#cee2d9;border-radius:50%;width:46px;height:46px;display:grid;place-items:center;color:#234d46}
+.person b,.person small{display:block}
+small,.caption{color:var(--muted);font-size:14px}
+label{display:block;letter-spacing:.7px;margin-bottom:4px}
+select{font:inherit;font-size:15px;background:white;color:var(--ink);border:1px solid #adbbb0;padding:9px;border-radius:7px;max-width:100%}
+.grid{display:grid;grid-template-columns:56% 44%}
+.steps{padding:12px 28px}
+.row{min-height:59px;border-bottom:1px solid #e6eae6;gap:12px}
+.row:last-child{border:0}
+.num{color:#667b7e;font-size:13px}
+.row strong{font-size:16px;font-weight:600}
+.tag{margin-left:auto;background:#edf1f1;color:#506366;font-size:11px;letter-spacing:.2px}
+.done{color:#125441;background:#def4e8}.warn{background:#fff0cd;color:#804905}.bad{background:#ffe3dc;color:#982f1b}.busy{color:#0b536d;background:#d0ecf8}
+.row:has(.busy) .num{color:#096885}
+aside{padding:30px;border-left:1px solid var(--line);background:#fcfcf8;display:flex;flex-direction:column}
+h3{font-size:24px;line-height:1.22;letter-spacing:-.65px;margin:10px 0 12px}
+aside p,details p,.notes p{color:var(--muted);font-size:16px}
+.actions{margin-top:auto;padding-top:20px;flex-wrap:wrap;gap:12px}
+.reset{background:transparent;color:var(--green);padding:8px 10px;text-decoration:underline;text-underline-offset:4px}
+.reset:hover{background:#e8f2e7}
+summary{cursor:pointer;color:var(--green);font-weight:600}
+details{border-top:1px solid var(--line);padding:17px 28px}
+details p,details ol{margin:12px 0 0}
+li{margin:4px 0;font-size:15px}
+.caption{margin:15px 0 0}
+#about{border-top:1px solid #cbd5cb}
+.notes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:36px;margin-top:28px}
+.notes h3{font-size:20px}
+#evidence{padding-top:0}
+#evidence details{padding:18px 0}
+#evidence a{color:var(--green);display:inline-block;margin:10px 20px 0 0}
+code{overflow-wrap:anywhere;background:#e4ebe4;padding:3px;font-size:14px}
+footer{background:var(--deep);color:#e3f3e8;font-size:14px}
+footer .wrap{padding:28px 0}
+@media(max-width:920px){
+.hero .wrap{grid-template-columns:59% 41%}.grid{grid-template-columns:1fr}aside{border-left:0;border-top:1px solid var(--line)}.notes{gap:18px}nav{gap:15px}
+}
+@media(max-width:720px){
+header .wrap{height:auto;padding:16px 0;flex-wrap:wrap;gap:12px}
+aside{grid-row:1;border-top:0;border-bottom:1px solid var(--line)}nav{width:100%;justify-content:space-between;order:3;font-size:14px}.brand{font-size:19px}.pill{font-size:10px;padding:5px 9px}
+.hero .wrap{display:block;padding:36px 0 24px}.art{max-width:310px;margin:8px auto 0}h1{font-size:clamp(38px,9vw,53px)}
+section{padding:36px 0}.notes{grid-template-columns:1fr}.bar,aside,details{padding:18px}.bar>div{min-width:0}.steps{padding:6px 13px}.row{gap:6px}.num{display:none}.tag{font-size:10px;padding:5px 7px}.row strong{font-size:14px}.lede{font-size:17px}.actions{gap:3px}button{padding:12px 14px;font-size:15px}footer .wrap{flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none}}
+
+.jump{display:inline-block;margin:18px 0 0 16px;color:#e1f3eb;font-size:16px}
+#source{scroll-margin-top:16px}
+#source[open]{background:#f9fbf6}
+#source p{max-width:800px}
+.sourcebar{margin:20px 0}
+#origin{margin-top:22px}
+.piece{padding:0}
+.filename{margin:16px 0 0;background:#163e40;color:#bcdbd2;padding:12px 15px;font:14px Consolas,monospace;border-radius:10px 10px 0 0;overflow-wrap:anywhere}
+#source pre{white-space:pre-wrap;background:#092e32;color:#e8f6f2;border-radius:0 0 10px 10px;margin:0 0 15px;padding:12px 0;max-height:480px;overflow:auto;tab-size:4}
+#source code{background:none;padding:0;font:14px/1.7 Consolas,monospace}
+.srcLine{display:block;padding:0 14px 0 52px;position:relative;min-height:1.7em}
+.srcLine:hover{background:#205054}
+.srcLine i{position:absolute;left:0;text-align:right;width:40px;color:#abd689;font-style:normal;user-select:none}
+.full{padding:15px 0 5px}
+.full pre{margin-top:14px!important;border-radius:10px!important}
+.full a{color:var(--green)}
+@media(max-width:720px){.jump{margin-left:0;display:block}#source code{font-size:12px}.srcLine{padding-left:38px;padding-right:7px}.srcLine i{width:31px}}
+
+#architecture{border-top:1px solid var(--line)}
+.access{display:grid;grid-template-columns:repeat(5,1fr);background:#10383b;color:white;padding:19px 10px;gap:0}
+.metric{padding:0 18px;border-left:1px solid #ffffff29}
+.metric:first-child{border:0}
+.metric small,.metric span{display:block;color:#c2dcda;font-size:14px}
+.metric strong{font:600 24px/1.45 "Segoe UI",sans-serif}
+.metric[data-tone="ok"] strong{color:#cbf77b}
+.metric[data-tone="alert"] strong{color:#ffcd85}
+.metric[data-tone="error"] strong{color:#ffad9e}
+.metric span{font-size:13px}
+.casefoot{background:#f1f5ed;border-bottom:1px solid var(--line);padding:10px 28px;font-size:14px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.casefoot a,.map a{color:var(--green);font-weight:600}
+.map{background:white;border-radius:18px;border:1px solid #d5dbd2;overflow:hidden;margin-top:27px}
+.toolbar,.focusInfo{display:flex;align-items:center;gap:20px;background:#edf1e7;padding:20px 26px;flex-wrap:wrap}
+.toolbar div{margin-right:auto}
+.toolbar strong{display:block}
+.map a{font-size:15px}
+.nodes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,auto);gap:16px 4%;align-items:center;padding:26px;position:relative}
+.node{position:relative;flex-direction:column;align-items:start;gap:3px;padding:15px;text-align:left;background:#f8f9f5;color:var(--ink);border:1px solid #cdd9d2;min-width:0;font-size:16px;width:100%}
+.node:hover{background:#e3f3e9}
+.node svg{width:25px;height:25px;margin-bottom:4px;color:var(--green)}
+.node[aria-pressed=true]{background:var(--deep);color:white;border-color:var(--deep)}
+.node[aria-pressed=true] svg{color:var(--lime)}
+.node .tag{margin:4px 0 0;white-space:normal;text-transform:none;font:600 12px/1.35 "Segoe UI",sans-serif;padding:4px 9px}
+.node:nth-child(-n+3){grid-row:2}
+.node:nth-child(n+4){grid-column:4}
+.node:nth-child(4){grid-row:1}.node:nth-child(5){grid-row:2}.node:nth-child(6){grid-row:3}
+.node:nth-child(-n+2)::after,.node:nth-child(n+4)::before{position:absolute;content:'→';color:#51867a;font-size:23px;top:50%;transform:translateY(-50%);width:19%;left:100%;text-align:center}
+.node:nth-child(n+4)::before{left:-19%}
+.node:nth-child(5)::after{content:'';position:absolute;right:113%;height:calc(200% + 36px);border-left:2px solid #82afa4;top:50%;transform:translateY(-50%)}
+.node:nth-child(3)::after{content:'';position:absolute;left:100%;width:6%;border-top:2px solid #82afa4;top:50%}
+.focusInfo{background:#f4f7f2;justify-content:space-between;border-top:1px solid var(--line)}
+.focusInfo div:first-child{flex:1 1 500px}.focusInfo p{color:var(--muted);font-size:16px}.focusInfo h3{margin:6px 0}
+@media(max-width:970px){
+.metric{padding:0 10px}.metric strong{font-size:20px}
+.nodes{padding:18px}.node{font-size:14px;padding:10px}
+nav{gap:10px;font-size:14px}
+}
+@media(max-width:810px){
+.access{grid-template-columns:repeat(3,1fr);row-gap:14px;padding:14px 4px}.metric:nth-child(4){border:0}.metric small,.metric span{font-size:12px}.metric strong{font-size:18px}
+.nodes{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.node{display:grid;grid-template-columns:26px 1fr auto;gap:10px;align-items:center;padding:12px}
+.node .tag,.node svg{margin:0}
+.node:nth-child(n+4){width:91%;align-self:flex-end}
+.node:nth-child(n)::after,.node:nth-child(n)::before{content:none}
+.node:nth-child(-n+2)::after{content:'';top:100%;left:25px;height:14px;width:0;border-left:2px solid #82afa4;transform:none}
+.node:nth-child(n+4)::before{content:'';position:absolute;top:auto;bottom:50%;left:calc(25px - 10%);width:calc(10% - 25px);height:calc(100% + 14px);border-left:2px solid #82afa4;border-bottom:2px solid #82afa4;transform:none}
+.node:nth-child(4)::before{height:calc(50% + 14px)}
+.toolbar,.focusInfo{padding:16px;gap:12px}.toolbar div{width:100%}.casefoot{padding:12px 16px}
+}
+@media(max-width:720px){nav{flex-wrap:wrap;justify-content:flex-start;column-gap:15px}nav a{font-size:13px}.node:nth-child(n+4){width:86%}.node:nth-child(n+4)::before{left:calc(25px - 16.3%);width:calc(16.3% - 25px)}.node .tag{max-width:100px}.metric{padding:0 6px}}
+
+.hero .previewNote{font:15px/1.5 "Segoe UI",sans-serif;color:#bfdbd4;margin-top:13px}
+#tour{background:var(--lime);color:var(--deep)}
+#tour:hover{background:#e0ffab}
+#demo:focus{outline:none}#demo .demo{margin-top:18px}.route b{font-weight:inherit}
+.route{display:flex;gap:7px;list-style:none;padding:0;margin:18px 0}
+.route[hidden]{display:none}
+.route li{flex:1;border-top:3px solid #cdd6ce;color:#52675e;font-weight:600;padding-top:8px;margin:0;line-height:1.3}
+.route li[aria-current=step]{border-color:#126250;color:#075341}
+.route li.past{border-color:#88b699}
+.route span{margin-right:6px;font:600 13px Consolas,monospace}
+#demo .actions{padding-top:14px}
+#demo aside{padding:22px}
+#demo h3{margin:6px 0 8px}
+#demo .bar{padding:13px 23px}
+#demo .casefoot{padding:8px 23px}
+#demo .steps{padding:5px 23px}
+#demo .row{min-height:54px}
+#demo #run:disabled{opacity:1;background:#466265}
+#demo .outcome{background:#eef6e6}
+#demo .actions{gap:9px}
+#demo #run{padding:12px 16px}
+#demo #run:focus-visible{outline-offset:3px}
+@media(max-width:920px){
+#demo aside{grid-row:1;border:0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto;align-items:center;gap:16px}
+#demo .actions{margin:0;padding:0;align-items:stretch;flex-direction:column}
+#demo .row{min-height:45px}
+}
+@media(max-width:720px){
+#demo aside{display:block;padding:16px}
+#demo .actions{margin-top:12px;flex-direction:row}
+#demo .bar,#demo .casefoot{padding:10px 14px;gap:10px}
+#demo .bar>div:last-child{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+#demo label{margin:0;font-size:11px}
+#demo select{font-size:14px;padding:6px}
+#demo .casefoot span{display:none}
+#demo .access{padding:10px 6px;row-gap:8px}
+#demo .route li{font-size:13px}
+#demo .route span{display:block;margin-bottom:3px}
+#demo .metric{padding:0 5px}
+#demo .steps{padding:4px 12px}
+#demo h3{font-size:21px}
+#demo .meta{font-size:11px}
+#demo .actions button{font-size:14px}
+#demo .actions{gap:5px}
+#demo .actions .reset{padding:8px 4px}
+.hero .jump{display:inline-block;margin:14px 0 0 12px}
+}
+@media(max-width:430px){.hero .jump{display:block;margin-left:0}.art{max-width:240px}}
+
+#impact{border-top:1px solid var(--line)}
+.impactGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin:32px 0}
+.impactGrid article{border-top:2px solid #96b8a9;padding-top:14px}
+.impactGrid h3,.lesson h3{font-size:21px;margin:8px 0}
+.impactGrid p,.lesson p{font-size:16px;color:var(--muted)}
+.lesson{display:flex;align-items:center;justify-content:space-between;gap:24px;background:var(--deep);color:white;border-radius:14px;padding:24px 28px}
+.lesson p{color:#d1e4e0;max-width:630px}.lesson .meta{color:var(--lime)}
+.impactLink,#tour,#demo #run:not(:disabled),#mapRun:not(:disabled){
+ background:#c4fa68;color:#092e32;font-weight:700;border:2px solid #103e36;
+ box-shadow:0 4px 0 #103e36,0 5px 12px #092e3217;min-height:52px;
+}
+.impactLink,#tour{border-color:transparent;box-shadow:0 4px 0 #6caa52}
+.impactLink{display:inline-flex;align-items:center;justify-content:center;border-radius:8px;padding:10px 16px;text-decoration:none;gap:12px;font-size:16px;white-space:nowrap}
+#demo #run:not(:disabled),#mapRun:not(:disabled){justify-content:space-between;gap:16px}
+#demo #run:not(:disabled)::after,#mapRun:not(:disabled)::after{content:"→";font-size:21px;line-height:1}
+#demo #run:disabled,#mapRun:disabled{background:#dbe5df;color:#294c4c;opacity:1;min-height:54px}
+#demo #run:not(:disabled):hover,#mapRun:not(:disabled):hover,.impactLink:hover,#tour:hover{background:#dfff9d;transform:translateY(-1px)}
+#demo #run:not(:disabled):active,#mapRun:not(:disabled):active,.impactLink:active,#tour:active{transform:translateY(2px);box-shadow:none}
+#demo .actions{align-items:center;gap:12px}
+#demo #run,.primaryAction{width:100%;max-width:290px}
+.primaryAction{display:grid;gap:7px}
+#nextCue,.mapCue{font:700 12px/1.35 "Segoe UI",sans-serif;color:#165747;letter-spacing:.7px;text-transform:uppercase}
+.mapCue{display:block;margin-top:3px}
+#demo .reset{font-size:14px;padding:6px 3px}
+#demo aside{padding:19px 22px}
+#demo .outcome{background:#edf7df}
+#impactJump{font-size:15px;color:var(--green);font-weight:600}
+@keyframes cue{0%,100%{outline:0 solid transparent}38%{outline:6px solid #6ab96a66;outline-offset:2px}}
+@media(prefers-reduced-motion:no-preference){.prompted{animation:cue 1.05s ease-out 2}}
+@media(max-width:920px){#demo .actions{width:226px;gap:10px}#demo .primaryAction{width:100%}.impactGrid{gap:18px}.lesson{align-items:flex-start;flex-direction:column}}
+@media(max-width:720px){.impactGrid{grid-template-columns:1fr;gap:20px}.lesson{padding:19px}#demo .actions{width:100%;align-items:flex-end;gap:12px}#demo .primaryAction{flex:1;min-width:0}#demo #run{font-size:15px;padding:10px 13px}#demo #run:not(:disabled){gap:6px}#demo .reset{margin-bottom:6px}#demo aside{padding:14px}#demo .actions{margin-top:8px}#demo .metric strong{font-size:17px}.mapCue{font-size:11px}}
+#impact:focus{outline:none}
+#demo #run:not(:disabled){gap:8px;padding-inline:12px}
+#demo .actions{align-items:center}
+@media(max-width:920px) and (min-width:721px){#demo .actions{width:240px}}
+@media(max-width:720px){#demo .actions{align-items:flex-end}#impactJump{flex-basis:100%}}
+.guardrail{margin:26px 0 12px;background:white;padding:24px;border-radius:14px;border:1px solid var(--line)}
+.guardrail p,.lookup p,.workflowText{color:var(--muted);max-width:920px}
+.guardrail small{display:block;margin-top:12px}
+.examples{display:flex;flex-wrap:wrap;gap:8px;margin-top:19px}
+.examples button{background:#fff;color:var(--ink);border:1px solid #99b5aa;min-height:42px;font-size:15px;padding:10px 15px}
+.examples button:hover{background:#edf6ed}
+.examples button[aria-pressed=true]{background:var(--deep);color:var(--lime)}
+.answer{margin-top:12px;padding:14px 18px;background:#edf5e5;border-left:4px solid #36795e;font-size:16px}
+.answer strong{display:block}
+.answer.ticket{background:#fff4da;border-color:#ab6b19}
+.lookup{padding:14px 0;border-bottom:1px solid var(--line)}
+.lookup pre{background:var(--deep);color:white;white-space:pre-wrap;padding:15px;border-radius:8px}
+.lookup pre code{background:none}
+.workflowTitle{margin:32px 0 8px;font-size:26px}
+@media(max-width:720px){.examples button{flex:1 1 100%}.guardrail{padding:16px}}
+
+.scope,.paths,.milestones{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0}
+.scope>div{display:flex;align-items:center;gap:16px;border-top:2px solid #87b3a4;padding-top:12px}
+.scope b{font:normal 35px Georgia;color:var(--green);white-space:nowrap}
+.scope span,.paths p,.handoff p{font-size:16px;color:var(--muted)}
+.handoff,.paths article{background:white;border:1px solid var(--line);border-radius:15px;padding:24px}
+.handoff{margin:24px 0}
+.milestones{grid-template-columns:repeat(4,1fr);gap:9px}
+.milestones button{display:block;text-align:left;color:var(--deep);background:#edf2eb;padding:12px 15px;border:1px solid #b8caba}
+.milestones button span{font-weight:400;font-size:14px;display:block}
+.milestones button[aria-pressed=true]{background:var(--deep);color:var(--lime)}
+.milestones button:hover{outline:2px solid #40826a}
+#mailStory{border-left:4px solid #86b85c;background:#f4f7ef;padding:18px}
+#mailStory h3{font-size:21px}
+#resources{padding-left:18px;margin:10px 0 0}
+#extension{padding:16px 0 0;margin-top:14px}
+.exception{display:flex;align-items:center;gap:10px;cursor:pointer;letter-spacing:0;text-transform:none;font:600 16px "Segoe UI",sans-serif;margin:14px 0}
+.exception input{height:20px;width:20px;accent-color:var(--green)}
+#tenantPaths{margin-bottom:50px;scroll-margin:22px}
+.flowStart{margin-top:20px;background:var(--deep);color:var(--lime);text-align:center;padding:16px;border-radius:12px;font-weight:600}
+.paths p+p{margin-top:14px}.paths h3{font-size:21px}
+#impact .impactLink{background:#c4fa68}
+@media(max-width:850px){.scope>div{align-items:start;flex-direction:column;gap:4px}.paths article{padding:17px}}
+@media(max-width:680px){.milestones{grid-template-columns:1fr 1fr}.paths{grid-template-columns:1fr}.handoff{padding:14px}.scope b{font-size:28px}.scope span{font-size:14px}.milestones button{padding:10px}.impactLink{white-space:normal}}
+</style></head>
+<body id="top">
+<header><div class="wrap">
+<div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M2 3h32v19L18 34 2 22Z" fill="#cbf77b"/><path d="M7 19l4 3 3-2V10M19 22V11l5 5 5-5v10" fill="none" stroke="#092e32" stroke-width="2.6"/></svg>Jacob Murphy</div>
+<nav aria-label="Portfolio"><a href="#demo">Offboarding demo</a><a href="#impact">Manager handoff</a><a href="#architecture">Architecture</a><a href="#evidence">Technical notes</a></nav>
+<span class="pill">Interactive demo</span>
+</div></header>
+<main>
+<div class="hero"><div class="wrap"><div>
+<div class="meta">Cybersecurity engineer</div>
+<h1>When someone leaves,<br><em>who takes over?</em></h1>
+<p>I’m Jacob Murphy. I automated offboarding so managers could take over mailboxes, files and groups without opening a second helpdesk ticket. In this demo, fix a failed group removal and see what the manager receives.</p>
+<button type="button" id="tour" class="cta">Start guided demo <span aria-hidden="true">↓</span></button> <a href="#source" class="jump">View PowerShell</a>
+<p class="previewNote">About 1 minute · The demo pauses twice. Follow the green buttons.</p>
+</div>
+<svg class="art" viewBox="0 0 500 360" aria-hidden="true">
+<defs>
+<pattern id="dots" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1" fill="#72bcb0" opacity=".38"/></pattern>
+<clipPath id="photo"><rect x="20" y="55" width="110" height="128" rx="8"/></clipPath>
+</defs>
+<rect x="20" width="470" height="360" fill="url(#dots)"/>
+<g fill="none" stroke="#3f7974" stroke-width="1.5">
+<circle cx="257" cy="177" r="160" stroke-dasharray="5 6"/><circle cx="257" cy="177" r="133"/>
+<path d="M20 190h72l46 46h243l46-46h62M133 70H72l-27 27H18M307 84h89l28-28h50M250 310h168l32-32h37"/>
+</g>
+<g fill="#82cab7"><circle cx="20" cy="190" r="4"/><circle cx="72" cy="70" r="4"/><circle cx="473" cy="56" r="4"/><circle cx="418" cy="310" r="4"/></g>
+<g transform="translate(114 57) rotate(-9 140 119)">
+<rect x="8" y="15" width="278" height="237" rx="20" fill="#032125"/>
+<rect width="278" height="237" rx="20" fill="#f3f4e6"/>
+<path d="M0 40V19Q0 0 20 0H258Q278 0 278 19V40Z" fill="#82cabb"/>
+<rect x="107" y="14" width="64" height="11" rx="5" fill="#183c3c"/>
+<g clip-path="url(#photo)">
+<rect x="20" y="55" width="110" height="128" fill="#b9d9cc"/>
+<circle cx="74" cy="105" r="41" fill="#d4ea9c"/>
+<path d="M30 190q3-45 44-45t48 45" fill="#205952"/>
+<path d="M63 124v22l12 15 13-15v-27" fill="#b87451"/>
+<path d="M52 96q-5 39 22 42 21-1 23-32l-7-20-33-2" fill="#e9a678"/>
+<path d="M51 113Q31 73 64 71q21-17 34 8 12 7 0 30l-8-16q-7 8-34 7Z" fill="#102f31"/>
+<path d="M63 111h3m17 0h3m-16 14q5 4 10 0" stroke="#482f26" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+<path d="M54 149l8-7 13 17 14-17 8 8-22 33Z" fill="#f5f6e8"/>
+</g>
+<g fill="#173f3c" font-family="Segoe UI,Arial"><text x="146" y="75" font-size="10" letter-spacing="1.5">EMPLOYEE</text><text x="146" y="102" font-size="22" font-weight="700">Alex</text><text x="146" y="125" font-size="22" font-weight="700">Morgan</text><text x="146" y="150" font-size="14">Finance</text></g>
+<path d="M22 208h167" stroke="#234a47" stroke-width="18" stroke-dasharray="2 3 4 1 1 4 3 4 1 2 5 2"/>
+</g>
+<g transform="translate(378 232)"><circle r="66" fill="#092e32"/><circle r="57" fill="#cbf77b"/>
+<path d="M-18 0v-11a18 18 0 0 1 36 0V0" stroke="#103838" stroke-width="7" fill="none"/>
+<rect x="-27" y="-4" width="54" height="42" rx="8" fill="#103838"/><circle cy="12" r="5" fill="#cbf77b"/><path d="M0 14v10" stroke="#cbf77b" stroke-width="5"/></g>
+<path fill="#cbf77b" d="M80 260l4 14 14 4-14 4-4 14-4-14-14-4 14-4ZM378 17l3 11 11 3-11 3-3 11-3-11-11-3 11-3Z"/>
+</svg></div></div>
+<section id="demo" class="wrap" tabindex="-1" aria-label="Guided employee offboarding">
+<div class="meta">Part 1 · Remove access · Fictional employee</div>
+<h2>Alex’s last day in Finance</h2>
+<ol class="route" id="route" aria-label="Guided demo progress"><li><span>01</span>Watch the failure</li><li><span>02</span>Retry safely</li><li><span>03</span><b>Verify the result</b></li></ol>
+<div class="demo">
+<div class="bar">
+<div class="person"><span class="avatar" aria-hidden="true">AM</span><div><b>Alex Morgan</b><small>Finance &nbsp; · &nbsp; Fictional employee</small></div></div>
+<div><label for="scenario">Scenario</label><select id="scenario">
+<option value="failure">Guided · Group removal fails</option><option value="standard">Routine departure</option><option value="approval">Missing HR approval</option><option value="protected">Protected account</option><option value="missing">Unknown retention status</option></select></div>
+</div>
+<div class="access" id="access" role="group" aria-label="Alex’s current simulated access"></div>
+<div class="casefoot"><span id="caseStatus"></span><a href="#architecture">See architecture ↓</a></div>
+<div class="grid"><div class="steps"  role="list" aria-label="Offboarding steps" id="steps"></div>
+<aside>
+<div role="status" aria-live="polite" aria-atomic="true"><div class="meta" id="phase"></div><h3 id="heading"></h3><p id="explanation"></p></div>
+<div class="actions"><div class="primaryAction"><span id="nextCue">Start here</span><button id="run" type="button" aria-describedby="nextCue">Start offboarding</button></div><button type="button" class="reset" id="reset">Reset</button><a id="impactJump" href="#quality" hidden>Account data ↓</a></div>
+</aside></div>
+<details id="source"><summary>See the PowerShell behind this case</summary>
+<p>I designed HR-driven offboarding with Azure Automation. The examples below show how the runbook handled different kinds of access. This browser simulation uses fictional data and runs JavaScript locally.</p>
+<div class="sourcebar"><label for="part">Explore a decision</label>
+<select id="part"><optgroup label="Sanitized runbook"><option value="0">Review the HR export</option><option value="1">Check prior processing</option><option value="2">Block sign-in</option><option value="3">Revoke sessions</option><option value="4">Handle group membership</option><option value="5">Check license assignment</option></optgroup><optgroup label="Offline PowerShell model"><option value="8">Check the safeguards</option><option value="6">Retry only unfinished work</option><option value="7">Check the outcome</option></optgroup></select></div>
+<div class="meta" id="origin"></div><section class="piece" id="piece0" hidden><h3>Review the HR export</h3><p>I normalized the date before using the HR record. A date from a spreadsheet can arrive as a number, a string or a date object. This helper handles those three formats. It does not establish that the departure is authorized.</p><div class="filename">Invoke-TerminationAutomation.ps1 · 517–526</div><pre tabindex="0"><code><span class="srcLine"><i aria-hidden="true">517</i>function ConvertTo-NormalizedDate {</span><span class="srcLine"><i aria-hidden="true">518</i>    param($RawValue)</span><span class="srcLine"><i aria-hidden="true">519</i>    if ($RawValue -is [datetime]) {</span><span class="srcLine"><i aria-hidden="true">520</i>        return $RawValue.Date</span><span class="srcLine"><i aria-hidden="true">521</i>    } elseif ($RawValue -is [double] -or $RawValue -is [int]) {</span><span class="srcLine"><i aria-hidden="true">522</i>        return [datetime]::FromOADate($RawValue).Date</span><span class="srcLine"><i aria-hidden="true">523</i>    } else {</span><span class="srcLine"><i aria-hidden="true">524</i>        return [datetime]::Parse($RawValue.ToString()).Date</span><span class="srcLine"><i aria-hidden="true">525</i>    }</span><span class="srcLine"><i aria-hidden="true">526</i>}</span></code></pre></section><section class="piece" id="piece1" hidden><h3>Check prior processing</h3><p>The runbook looks for a processing record in Azure Blob Storage. That answers a different question from the demo’s per-step retry. A missing marker alone cannot prove that no action occurred.</p><div class="filename">Invoke-TerminationAutomation.ps1 · 739–743</div><pre tabindex="0"><code><span class="srcLine"><i aria-hidden="true">739</i>function Test-AlreadyProcessed {</span><span class="srcLine"><i aria-hidden="true">740</i>    param([string]$EmpId)</span><span class="srcLine"><i aria-hidden="true">741</i>    return [bool](Get-AzStorageBlob -Container $ProcessedMarkerContainer -Blob &quot;$EmpId.json&quot; `</span><span class="srcLine"><i aria-hidden="true">742</i>        -Context $storageCtx -ErrorAction SilentlyContinue)</span><span class="srcLine"><i aria-hidden="true">743</i>}</span></code></pre></section><section class="piece" id="piece2" hidden><h3>Block sign-in</h3><p>The runbook uses Microsoft Graph to disable the directory account. This call is separate from session revocation.</p><div class="filename">Invoke-TerminationAutomation.ps1 · 996</div><pre tabindex="0"><code><span class="srcLine"><i aria-hidden="true">996</i>Update-MgUser -UserId $entraUser.Id -AccountEnabled:$false</span></code></pre></section><section class="piece" id="piece3" hidden><h3>Revoke sessions</h3><p>This is the Microsoft Graph request used to revoke sign-in sessions. A request alone does not verify the state of every connected application.</p><div class="filename">Invoke-TerminationAutomation.ps1 · 904</div><pre tabindex="0"><code><span class="srcLine"><i aria-hidden="true">904</i>Revoke-MgUserSignInSession -UserId $entraUser.Id | Out-Null</span></code></pre></section><section class="piece" id="piece4" hidden><h3>Handle group membership</h3><p>The runbook skips rule-managed groups, flags role-assignable groups for manual follow-up and attempts direct removal for ordinary groups. The demo simplifies this into one group step.</p><div class="filename">Invoke-TerminationAutomation.ps1 · 1020–1029</div><pre tabindex="0"><code><span class="srcLine"><i aria-hidden="true">1020</i># Check if group is dynamic or role-assignable before attempting removal</span><span class="srcLine"><i aria-hidden="true">1021</i>$grpDetail = Get-MgGroup -GroupId $grpId -Property &#x27;GroupTypes,MembershipRule,IsAssignableToRole&#x27; -ErrorAction Stop</span><span class="srcLine"><i aria-hidden="true">1022</i>if ($grpDetail.GroupTypes -contains &#x27;DynamicMembership&#x27;) {</span><span class="srcLine"><i aria-hidden="true">1023</i>    Write-Log -Level INFO -EmpId $empId -Message &quot;Group &#x27;$grpName&#x27; has dynamic membership — skipping (auto-managed)&quot;</span><span class="srcLine"><i aria-hidden="true">1024</i>} elseif ($grpDetail.IsAssignableToRole) {</span><span class="srcLine"><i aria-hidden="true">1025</i>    Write-Log -Level WARN -EmpId $empId -Message &quot;Group &#x27;$grpName&#x27; is role-assignable — manual remediation required&quot;</span><span class="srcLine"><i aria-hidden="true">1026</i>    $result.PrivilegedRemediationRequired.Add(&quot;Remove from role-assignable group: $grpName&quot;)</span><span class="srcLine"><i aria-hidden="true">1027</i>} else {</span><span class="srcLine"><i aria-hidden="true">1028</i>    Remove-MgGroupMemberByRef -GroupId $grpId -DirectoryObjectId $entraUser.Id</span><span class="srcLine"><i aria-hidden="true">1029</i>}</span></code></pre></section><section class="piece" id="piece5" hidden><h3>Check license assignment</h3><p>The runbook separates licenses assigned directly from licenses inherited through a group. The demo uses a fictional records hold to illustrate a separate decision about when to stop.</p><div class="filename">Invoke-TerminationAutomation.ps1 · 1156–1158</div><pre tabindex="0"><code><span class="srcLine"><i aria-hidden="true">1156</i>$licenseStates  = (Get-MgUser -UserId $entraUser.Id -Property &#x27;licenseAssignmentStates&#x27;).LicenseAssignmentStates</span><span class="srcLine"><i aria-hidden="true">1157</i>$directLicenses = @($licenseStates | Where-Object { -not $_.AssignedByGroup } | Select-Object -ExpandProperty SkuId)</span><span class="srcLine"><i aria-hidden="true">1158</i>$groupLicenses  = @($licenseStates | Where-Object {  $_.AssignedByGroup } | Select-Object -ExpandProperty SkuId)</span></code></pre></section><section class="piece" id="piece6" hidden><h3>Retry only unfinished work</h3><p>This separate PowerShell model checks each flag before changing it. The simulated failure stops the first run. On retry, the first two actions are skipped and the license stays on hold.</p><div class="filename">Offboarding.ps1 · 28–36</div><pre tabindex="0"><code><span class="srcLine"><i aria-hidden="true">28</i>foreach ($step in &#x27;SignIn&#x27;,&#x27;Sessions&#x27;,&#x27;Groups&#x27;,&#x27;License&#x27;) {</span><span class="srcLine"><i aria-hidden="true">29</i>    # Current state controls retries. A prior log entry is not proof of completion.</span><span class="srcLine"><i aria-hidden="true">30</i>    $status = if (!$user[$step]) { &#x27;already clear&#x27; }</span><span class="srcLine"><i aria-hidden="true">31</i>              elseif ($step -eq &#x27;License&#x27; -and $user.hold) { &#x27;held for review&#x27; }</span><span class="srcLine"><i aria-hidden="true">32</i>              elseif ($step -eq $FailAt) { &#x27;retry required&#x27; }</span><span class="srcLine"><i aria-hidden="true">33</i>              else { $user[$step] = $false; &#x27;completed&#x27; }</span><span class="srcLine"><i aria-hidden="true">34</i>    [pscustomobject]@{Event=$Event.id; Control=$step; Result=$status}</span><span class="srcLine"><i aria-hidden="true">35</i>    if ($status -eq &#x27;retry required&#x27;) { break }</span><span class="srcLine"><i aria-hidden="true">36</i>}</span></code></pre></section><section class="piece" id="piece7" hidden><h3>Check the outcome</h3><p>These assertions check that group removal failed safely, that retry preserved the hold and that a third run made no duplicate changes.</p><div class="filename">Offboarding.ps1 · 49–54</div><pre tabindex="0"><code><span class="srcLine"><i aria-hidden="true">49</i>if ($first.Count -ne 3 -or $first[-1].Result -ne &#x27;retry required&#x27; -or</span><span class="srcLine"><i aria-hidden="true">50</i>    $partial.SignIn -or $partial.Sessions -or !$partial.Groups -or !$partial.License) { throw &#x27;Partial failure&#x27; }</span><span class="srcLine"><i aria-hidden="true">51</i>if ($retry[0].Result -ne &#x27;already clear&#x27; -or $retry[1].Result -ne &#x27;already clear&#x27; -or</span><span class="srcLine"><i aria-hidden="true">52</i>    $person.Groups -or !$person.License -or $retry[-1].Result -ne &#x27;held for review&#x27;) { throw &#x27;Retry or hold&#x27; }</span><span class="srcLine"><i aria-hidden="true">53</i>$again = @(Invoke-DepartureModel $eventData @($person) $journal $now)</span><span class="srcLine"><i aria-hidden="true">54</i>if ($again.Result -contains &#x27;completed&#x27;) { throw &#x27;Duplicate write&#x27; }</span></code></pre></section><section class="piece" id="piece8" hidden><h3>Stop before changing an account</h3><p>The offline model checks approval, identity and control data before taking action. It routes protected accounts to a person.</p><div class="filename">Offboarding.ps1 · 7–26</div><pre tabindex="0"><code><span class="srcLine"><i aria-hidden="true">7</i>param($Event, $Directory, $Journal, [datetimeoffset]$Now, [string]$FailAt = &#x27;&#x27;)</span><span class="srcLine"><i aria-hidden="true">8</i>if ($Event.kind -ne &#x27;departure&#x27; -or $Event.approved -isnot [bool] -or !$Event.approved) {</span><span class="srcLine"><i aria-hidden="true">9</i>    throw &#x27;Approval required&#x27;</span><span class="srcLine"><i aria-hidden="true">10</i>}</span><span class="srcLine"><i aria-hidden="true">11</i>if ($Event[&#x27;effective&#x27;] -isnot [datetimeoffset]) { throw &#x27;Invalid effective time&#x27; }</span><span class="srcLine"><i aria-hidden="true">12</i>if ([string]::IsNullOrWhiteSpace($Event[&#x27;id&#x27;]) -or [string]::IsNullOrWhiteSpace($Event[&#x27;subject&#x27;])) {</span><span class="srcLine"><i aria-hidden="true">13</i>    throw &#x27;Missing identifier&#x27;</span><span class="srcLine"><i aria-hidden="true">14</i>}</span><span class="srcLine"><i aria-hidden="true">15</i>if ($Event.effective -gt $Now) { throw &#x27;Not yet effective&#x27; }</span><span class="srcLine"><i aria-hidden="true">16</i>$matchesById = @($Directory | Where-Object Id -eq $Event.subject)</span><span class="srcLine"><i aria-hidden="true">17</i>if ($matchesById.Count -ne 1) { throw &#x27;Identity not unique&#x27; }</span><span class="srcLine"><i aria-hidden="true">18</i>$user = $matchesById[0]</span><span class="srcLine"><i aria-hidden="true">19</i># Check the full input before modifying any flag or recording an event.</span><span class="srcLine"><i aria-hidden="true">20</i>foreach ($field in &#x27;protected&#x27;,&#x27;hold&#x27;,&#x27;SignIn&#x27;,&#x27;Sessions&#x27;,&#x27;Groups&#x27;,&#x27;License&#x27;) {</span><span class="srcLine"><i aria-hidden="true">21</i>    if ($user[$field] -isnot [bool]) { throw &#x27;Incomplete control state&#x27; }</span><span class="srcLine"><i aria-hidden="true">22</i>}</span><span class="srcLine"><i aria-hidden="true">23</i>if ($user.protected) { throw &#x27;Manual review required&#x27; }</span><span class="srcLine"><i aria-hidden="true">24</i>if ($Journal.ContainsKey($Event.id) -and $Journal[$Event.id] -ne $user.Id) {</span><span class="srcLine"><i aria-hidden="true">25</i>    throw &#x27;Event identity conflict&#x27;</span><span class="srcLine"><i aria-hidden="true">26</i>}</span></code></pre></section>
+<details class="full"><summary>Read the complete offline model and tests</summary>
+<p>All 75 lines of the standalone exercise. The full operational runbook stays private.</p><pre tabindex="0"><code><span class="srcLine"><i aria-hidden="true">1</i># Model an HR departure in memory. No Graph calls, accounts or files.</span><span class="srcLine"><i aria-hidden="true">2</i>param([switch]$Verify)</span><span class="srcLine"><i aria-hidden="true">3</i>Set-StrictMode -Version Latest</span><span class="srcLine"><i aria-hidden="true">4</i>$ErrorActionPreference = &#x27;Stop&#x27;</span><span class="srcLine"><i aria-hidden="true">5</i></span><span class="srcLine"><i aria-hidden="true">6</i>function Invoke-DepartureModel {</span><span class="srcLine"><i aria-hidden="true">7</i>    param($Event, $Directory, $Journal, [datetimeoffset]$Now, [string]$FailAt = &#x27;&#x27;)</span><span class="srcLine"><i aria-hidden="true">8</i>    if ($Event.kind -ne &#x27;departure&#x27; -or $Event.approved -isnot [bool] -or !$Event.approved) {</span><span class="srcLine"><i aria-hidden="true">9</i>        throw &#x27;Approval required&#x27;</span><span class="srcLine"><i aria-hidden="true">10</i>    }</span><span class="srcLine"><i aria-hidden="true">11</i>    if ($Event[&#x27;effective&#x27;] -isnot [datetimeoffset]) { throw &#x27;Invalid effective time&#x27; }</span><span class="srcLine"><i aria-hidden="true">12</i>    if ([string]::IsNullOrWhiteSpace($Event[&#x27;id&#x27;]) -or [string]::IsNullOrWhiteSpace($Event[&#x27;subject&#x27;])) {</span><span class="srcLine"><i aria-hidden="true">13</i>        throw &#x27;Missing identifier&#x27;</span><span class="srcLine"><i aria-hidden="true">14</i>    }</span><span class="srcLine"><i aria-hidden="true">15</i>    if ($Event.effective -gt $Now) { throw &#x27;Not yet effective&#x27; }</span><span class="srcLine"><i aria-hidden="true">16</i>    $matchesById = @($Directory | Where-Object Id -eq $Event.subject)</span><span class="srcLine"><i aria-hidden="true">17</i>    if ($matchesById.Count -ne 1) { throw &#x27;Identity not unique&#x27; }</span><span class="srcLine"><i aria-hidden="true">18</i>    $user = $matchesById[0]</span><span class="srcLine"><i aria-hidden="true">19</i>    # Check the full input before modifying any flag or recording an event.</span><span class="srcLine"><i aria-hidden="true">20</i>    foreach ($field in &#x27;protected&#x27;,&#x27;hold&#x27;,&#x27;SignIn&#x27;,&#x27;Sessions&#x27;,&#x27;Groups&#x27;,&#x27;License&#x27;) {</span><span class="srcLine"><i aria-hidden="true">21</i>        if ($user[$field] -isnot [bool]) { throw &#x27;Incomplete control state&#x27; }</span><span class="srcLine"><i aria-hidden="true">22</i>    }</span><span class="srcLine"><i aria-hidden="true">23</i>    if ($user.protected) { throw &#x27;Manual review required&#x27; }</span><span class="srcLine"><i aria-hidden="true">24</i>    if ($Journal.ContainsKey($Event.id) -and $Journal[$Event.id] -ne $user.Id) {</span><span class="srcLine"><i aria-hidden="true">25</i>        throw &#x27;Event identity conflict&#x27;</span><span class="srcLine"><i aria-hidden="true">26</i>    }</span><span class="srcLine"><i aria-hidden="true">27</i>    $Journal[$Event.id] = $user.Id</span><span class="srcLine"><i aria-hidden="true">28</i>    foreach ($step in &#x27;SignIn&#x27;,&#x27;Sessions&#x27;,&#x27;Groups&#x27;,&#x27;License&#x27;) {</span><span class="srcLine"><i aria-hidden="true">29</i>        # Current state controls retries. A prior log entry is not proof of completion.</span><span class="srcLine"><i aria-hidden="true">30</i>        $status = if (!$user[$step]) { &#x27;already clear&#x27; }</span><span class="srcLine"><i aria-hidden="true">31</i>                  elseif ($step -eq &#x27;License&#x27; -and $user.hold) { &#x27;held for review&#x27; }</span><span class="srcLine"><i aria-hidden="true">32</i>                  elseif ($step -eq $FailAt) { &#x27;retry required&#x27; }</span><span class="srcLine"><i aria-hidden="true">33</i>                  else { $user[$step] = $false; &#x27;completed&#x27; }</span><span class="srcLine"><i aria-hidden="true">34</i>        [pscustomobject]@{Event=$Event.id; Control=$step; Result=$status}</span><span class="srcLine"><i aria-hidden="true">35</i>        if ($status -eq &#x27;retry required&#x27;) { break }</span><span class="srcLine"><i aria-hidden="true">36</i>    }</span><span class="srcLine"><i aria-hidden="true">37</i>}</span><span class="srcLine"><i aria-hidden="true">38</i></span><span class="srcLine"><i aria-hidden="true">39</i>$now = [datetimeoffset]&#x27;2026-01-02T12:00:00Z&#x27;</span><span class="srcLine"><i aria-hidden="true">40</i>$eventData = @{id=&#x27;case-07&#x27;;kind=&#x27;departure&#x27;;subject=&#x27;person-07&#x27;;effective=$now;approved=$true}</span><span class="srcLine"><i aria-hidden="true">41</i>$person = @{Id=&#x27;person-07&#x27;;protected=$false;hold=$true;SignIn=$true;Sessions=$true;Groups=$true;License=$true}</span><span class="srcLine"><i aria-hidden="true">42</i>$original = $person.Clone()</span><span class="srcLine"><i aria-hidden="true">43</i>$journal = @{}</span><span class="srcLine"><i aria-hidden="true">44</i>$first = @(Invoke-DepartureModel $eventData @($person) $journal $now -FailAt Groups)</span><span class="srcLine"><i aria-hidden="true">45</i>$partial = $person.Clone()</span><span class="srcLine"><i aria-hidden="true">46</i>$retry = @(Invoke-DepartureModel $eventData @($person) $journal $now)</span><span class="srcLine"><i aria-hidden="true">47</i>if (!$Verify) { $first; $retry; return }</span><span class="srcLine"><i aria-hidden="true">48</i></span><span class="srcLine"><i aria-hidden="true">49</i>if ($first.Count -ne 3 -or $first[-1].Result -ne &#x27;retry required&#x27; -or</span><span class="srcLine"><i aria-hidden="true">50</i>    $partial.SignIn -or $partial.Sessions -or !$partial.Groups -or !$partial.License) { throw &#x27;Partial failure&#x27; }</span><span class="srcLine"><i aria-hidden="true">51</i>if ($retry[0].Result -ne &#x27;already clear&#x27; -or $retry[1].Result -ne &#x27;already clear&#x27; -or</span><span class="srcLine"><i aria-hidden="true">52</i>    $person.Groups -or !$person.License -or $retry[-1].Result -ne &#x27;held for review&#x27;) { throw &#x27;Retry or hold&#x27; }</span><span class="srcLine"><i aria-hidden="true">53</i>$again = @(Invoke-DepartureModel $eventData @($person) $journal $now)</span><span class="srcLine"><i aria-hidden="true">54</i>if ($again.Result -contains &#x27;completed&#x27;) { throw &#x27;Duplicate write&#x27; }</span><span class="srcLine"><i aria-hidden="true">55</i>foreach ($reason in &#x27;Approval required&#x27;,&#x27;Not yet effective&#x27;,&#x27;Identity not unique&#x27;,&#x27;Manual review required&#x27;,&#x27;Event identity conflict&#x27;,&#x27;Incomplete control state&#x27;,&#x27;Missing identifier&#x27;,&#x27;Invalid effective time&#x27;) {</span><span class="srcLine"><i aria-hidden="true">56</i>    $e = $eventData.Clone()</span><span class="srcLine"><i aria-hidden="true">57</i>    $subject = $original.Clone()</span><span class="srcLine"><i aria-hidden="true">58</i>    $directory = @($subject)</span><span class="srcLine"><i aria-hidden="true">59</i>    $records = @{}</span><span class="srcLine"><i aria-hidden="true">60</i>    switch ($reason) {</span><span class="srcLine"><i aria-hidden="true">61</i>        &#x27;Invalid effective time&#x27; { $e.effective=$null }</span><span class="srcLine"><i aria-hidden="true">62</i>        &#x27;Missing identifier&#x27; { $e.id=&#x27; &#x27; }</span><span class="srcLine"><i aria-hidden="true">63</i>        &#x27;Incomplete control state&#x27; { $subject.Remove(&#x27;hold&#x27;) }</span><span class="srcLine"><i aria-hidden="true">64</i>        &#x27;Approval required&#x27; { $e.approved=&#x27;false&#x27; }</span><span class="srcLine"><i aria-hidden="true">65</i>        &#x27;Not yet effective&#x27; { $e.effective=$now.AddMinutes(1) }</span><span class="srcLine"><i aria-hidden="true">66</i>        &#x27;Identity not unique&#x27; { $directory += $subject.Clone() }</span><span class="srcLine"><i aria-hidden="true">67</i>        &#x27;Manual review required&#x27; { $subject.protected=$true }</span><span class="srcLine"><i aria-hidden="true">68</i>        &#x27;Event identity conflict&#x27; { $records[$e.id]=&#x27;other&#x27; }</span><span class="srcLine"><i aria-hidden="true">69</i>    }</span><span class="srcLine"><i aria-hidden="true">70</i>    $before = ConvertTo-Json @($directory,$records) -Depth 6</span><span class="srcLine"><i aria-hidden="true">71</i>    $caught = &#x27;&#x27;</span><span class="srcLine"><i aria-hidden="true">72</i>    try { $null = Invoke-DepartureModel $e $directory $records $now } catch { $caught=$_.Exception.Message }</span><span class="srcLine"><i aria-hidden="true">73</i>    if ($caught -ne $reason -or $before -cne (ConvertTo-Json @($directory,$records) -Depth 6)) { throw &quot;Expected guard: $reason&quot; }</span><span class="srcLine"><i aria-hidden="true">74</i>}</span><span class="srcLine"><i aria-hidden="true">75</i>&#x27;PASS 11 offboarding checks&#x27;</span></code></pre>
+<a href="Offboarding.ps1" download>Download Offboarding.ps1</a></details></details>
+<details><summary>Activity log <span id="count"></span></summary><ol id="log"><li>Waiting for the first run.</li></ol></details>
+</div>
+<noscript>Enable JavaScript to run the local simulation.</noscript>
+<p class="caption">All counts are fictional. The browser illustrates a privileged role review alongside the PowerShell model. It never connects to a directory or changes an account.</p>
+</section>
+<section class="wrap" id="impact" tabindex="-1">
+<div class="meta">Part 2 · Business impact · Manager handoff</div>
+<h2>Who takes over Alex’s work?</h2>
+<p class="lede">When someone left, the helpdesk often got a second round of tickets. Managers needed mailbox access, files or control of a distribution list. I automated those handoffs alongside account termination.</p>
+<div class="scope">
+<div><b>~4,000</b><span>Member accounts served by the termination and resource handoff process</span></div>
+<div><b>~8,000</b><span>Accounts across both tenants, including field accounts used for device sign-in</span></div>
+</div>
+<p class="workflowText">For standard departures, the helpdesk no longer needed separate tickets to terminate access and transfer resources. Exceptions still went to a person.</p>
+<div class="handoff">
+<div class="meta">Manager’s view &nbsp; / &nbsp; Illustrative timeline</div>
+<h3>Follow the 30-day handoff</h3>
+<p>Choose a milestone to see what the manager received and what the systems did.</p>
+<div class="milestones" role="group" aria-label="Days since departure">
+<button type="button" data-day="0" aria-pressed="true">Day 0<span>Handoff</span></button>
+<button type="button" data-day="23" aria-pressed="false">Day 23<span>One week left</span></button>
+<button type="button" data-day="29" aria-pressed="false">Day 29<span>Final reminder</span></button>
+<button type="button" data-day="30" aria-pressed="false">Day 30<span>Deletion</span></button>
+</div>
+<div id="mailStory" aria-live="polite" aria-atomic="true">
+<div class="meta" id="letterType"></div><h3 id="subjectLine"></h3><p id="letterText"></p>
+<ul id="resources"><li><b>Mailbox and OneDrive</b> &nbsp; Delegate access to the manager.</li><li><b>Groups and distribution lists</b> &nbsp; Transfer management of resources Alex owned.</li><li><b>SharePoint</b> &nbsp; Reassign responsibility for Alex’s sites.</li></ul>
+</div>
+<details id="extension"><summary>What if the manager needed more time?</summary>
+<p>The manager requested an extension with a duration and business justification. We submitted a GitHub pull request to add the account to the processing exception list. An approved exception changed the deletion schedule. It did not restore the employee’s sign-in.</p>
+<label class="exception"><input id="exception" type="checkbox"> Simulate an approved exception covering day 30</label></details>
+<p class="caption">This timeline illustrates my workflow with a fictional employee. No messages are sent and no accounts or permissions change. The simulated license hold does not grant a deletion extension.</p>
+</div>
+<a class="impactLink" href="#quality">How I checked account data <span aria-hidden="true">↓</span></a>
+</section><section class="wrap" id="quality">
+<div class="meta">Identity data quality &nbsp; / &nbsp; My experience</div>
+<h2>Offboarding starts at onboarding</h2>
+<p class="lede">The runbook used employee IDs to match HR records to Microsoft Entra accounts. If an ID was missing, the lookup could miss the account entirely. I cleaned up existing accounts and filled in the attributes the workflow needed.</p>
+<div class="guardrail">
+<div class="meta">Preventing future gaps</div>
+<h3>When should a missing employee ID become a ticket?</h3>
+<p>Employee IDs sometimes arrived late during onboarding. I set up Azure alerts to create a ticket if an in-scope account was more than seven days old and still lacked required attributes. The grace period applied only to these alerts, never to offboarding.</p>
+<div class="examples" role="group" aria-label="Explore example alert outcomes">
+<button type="button" data-example="week" aria-pressed="true">7 days old · ID missing</button>
+<button type="button" data-example="late" aria-pressed="false">8 days old · ID missing</button>
+<button type="button" data-example="fixed" aria-pressed="false">8 days old · ID present</button>
+</div>
+<div class="answer" aria-live="polite"><strong id="alertResult">Within the grace period</strong> <span id="alertWhy">At exactly one week, the account has not crossed the threshold. No ticket yet.</span></div>
+<small>Illustration only. The account is in scope and all other required attributes are present. No tickets are sent.</small>
+</div>
+<details class="lookup"><summary>See how the runbook matched an account</summary>
+<p>Sanitized excerpt from <code>Invoke-TerminationAutomation.ps1</code>, lines 825–827. The lookup takes the first match. The separate offline model adds a stricter safeguard and stops if it finds multiple matches.</p>
+<pre><code>$entraUser = Get-MgUser -Filter &quot;employeeId eq &#x27;$empId&#x27;&quot; `
+    -Property &#x27;Id,DisplayName,UserPrincipalName,AccountEnabled,AssignedLicenses,EmployeeId&#x27; |
+    Select-Object -First 1</code></pre>
+<p>The lookup could only find an account if its employee ID matched the HR record. The alert was a separate check for missing data.</p></details>
+<h3 class="workflowTitle">Once HR reported a departure</h3>
+<p class="workflowText">I designed the workflow around hourly UKG exports staged in Azure Blob Storage. Azure Automation runbooks coordinated the following tasks.</p>
+<div class="impactGrid">
+<article><span class="meta">Access risk</span><h3>Remove access</h3><p>I automated account disablement and group removal. As Alex’s case shows, a blocked sign-in alone doesn’t tell you whether group removal succeeded.</p></article>
+<article><span class="meta">License costs</span><h3>Check before reclaiming</h3><p>The runbook checked mailbox size and distinguished licenses assigned directly from those inherited through a group before reclaiming licenses.</p></article>
+<article><span class="meta">Accountability</span><h3>Route exceptions</h3><p>I automated manager notifications. The runbook flagged privileged group memberships for manual follow-up so the team knew what still needed attention.</p></article>
+</div>
+<div class="lesson"><div><div class="meta">What I’d improve next</div><h3>Verify the outcome in each system</h3><p>A job can finish while access remains. I’d verify each result and keep exceptions open until their owners confirm resolution.</p></div>
+<a class="impactLink" href="#architecture">Explore the architecture <span aria-hidden="true">↓</span></a></div>
+<p class="caption">Alex’s access counts, interruption and records hold are fictional. The simulation does not measure production savings or time to revoke access.</p>
+</section>
+<section id="architecture" class="wrap"><div id="tenantPaths" tabindex="-1"><div class="meta">System architecture &nbsp; / &nbsp; Two tenants</div>
+<h2>Where does the account live?</h2>
+<p class="lede">I used hourly UKG exports staged in Azure Blob Storage. The HR export was too large for Cloud Shell, so I set up an Azure Automation Hybrid Runbook Worker for processing. I configured a separate worker in the second tenant.</p>
+<div class="flowStart">UKG export → Azure Blob Storage → Azure Automation</div>
+<div class="paths">
+<article><div class="meta">Licensed employees</div><h3>Cloud-only identity</h3><p>The worker disabled the account in Microsoft Entra ID. Managed identities with Exchange permissions supported the mailbox handoff. The workflow also notified the manager and reassigned resources.</p><p><b>Day 30</b> · Soft-delete the account in Entra ID unless an exception applies.</p></article>
+<article><div class="meta">Field employees</div><h3>Hybrid identity</h3><p>Field staff used directory accounts to sign in to domain-joined devices. I configured an identity with access to on-premises Active Directory. The process disabled the account, removed group membership and recorded the termination date in the description.</p><p><b>Day 30</b> · Delete the account in on-premises AD unless an exception applies.</p></article>
+</div>
+<p class="caption">These are separate account populations. Both environments allowed recovery for a limited time after deletion. The manager handoff illustrates the licensed tenant.</p>
+<details class="lookup"><summary>Inspect the PowerShell behind both paths</summary>
+<p>Selected lines from the sanitized archive. The hybrid excerpt shows account disablement and the description update. Group removal in that tenant is based on my process description and isn’t shown in this excerpt.</p>
+<p><b>Invoke-MailboxDelegation.ps1</b> · Lines 74–80</p><pre><code>if (-not $RunWhatIf) {
+    Add-MailboxPermission `
+        -Identity $Identity `
+        -User $ManagerUPN `
+        -AccessRights FullAccess `
+        -AutoMapping $true | Out-Null
+    Write-Output &quot;SUCCESS: Full Access granted to &#x27;$ManagerUPN&#x27; on mailbox &#x27;$Identity&#x27;&quot;</code></pre><p><b>Invoke-TerminationAutomation.ps1</b> · Lines 1346–1352</p><pre><code>if (-not $WhatIf) {
+    New-MgGroupOwnerByRef -GroupId $grp.Id `
+        -OdataId &quot;https://graph.microsoft.com/v1.0/directoryObjects/$($managerUser.Id)&quot; `
+        -ErrorAction Stop
+}
+$entry = &quot;$($grp.DisplayName) ($grpType)&quot;
+$result.OwnedGroupsReassigned.Add($entry)</code></pre><p><b>Invoke-LabNetworkTermination.ps1</b> · Lines 373–375</p><pre><code>if ($adUser.Enabled -and -not $WhatIf) {
+    Disable-ADAccount -Identity $adUser.DistinguishedName -ErrorAction Stop
+}</code></pre><p><b>Invoke-LabNetworkTermination.ps1</b> · Lines 385–389</p><pre><code>if (-not $WhatIf) {
+    $terminationNote = &quot;Terminated $empTerminationDateStr - Lab termination automation, pending deletion&quot;
+    $newDescription = if ($adUser.Description) { &quot;$($adUser.Description) | $terminationNote&quot; } else { $terminationNote }
+    Set-ADUser -Identity $adUser.DistinguishedName -Description $newDescription -ErrorAction Stop
+}</code></pre><p><b>Invoke-TerminationRetentionLifecycle.ps1</b> · Lines 311–311</p><pre><code>if ($daysSince -ge 23 -and -not $entry.Day23EmailSent) {</code></pre><p><b>Invoke-TerminationRetentionLifecycle.ps1</b> · Lines 339–339</p><pre><code>if ($daysSince -ge 29 -and -not $entry.Day29EmailSent) {</code></pre><p><b>Invoke-TerminationRetentionLifecycle.ps1</b> · Lines 367–367</p><pre><code>if ($daysSince -ge 30 -and (-not $entry.EntraUserDeleted -or -not $entry.OneDriveAccessRemoved)) {</code></pre>
+</details></div>
+<div class="meta">Interactive diagram · Cloud-only tenant</div>
+<h2>Follow Alex’s cloud account</h2>
+<p class="lede">Select a component to see its job, the decision it makes and the related PowerShell. Run the same case here to follow the handoffs.</p>
+<div class="map">
+<div class="toolbar"><div><small id="mapScenario"></small><strong id="mapPhase"></strong><span class="mapCue" id="mapCue"></span></div><button id="mapRun" type="button" aria-describedby="mapCue">Start offboarding</button><a href="#demo">Employee profile ↑</a></div>
+<div class="nodes" role="group" aria-label="Select an architecture component"></div>
+<div class="focusInfo"><div><div class="meta" id="mapLabel"></div><h3 id="mapTitle"></h3><p id="mapText"></p></div><a href="#source" id="mapSource">View related PowerShell ↑</a></div>
+</div>
+<p class="caption">Simplified architecture based on the sanitized runbook. Status labels reflect this browser simulation only. It makes no requests to Azure, Microsoft Graph or Exchange.</p>
+</section>
+<section class="wrap" id="about">
+<div class="meta">Experience</div><h2>What I bring to a security team</h2>
+<div class="notes">
+<div><h3>Identity and access</h3><p>I managed privileged access and sign-in policies in Microsoft Entra ID. I also connected Azure alerts to ticketing so the team could investigate missing account attributes.</p></div>
+<div><h3>Enterprise automation</h3><p>I set up a separate Azure Automation Hybrid Runbook Worker in each tenant to process large HR exports. Together, the two tenants covered about 8,000 accounts.</p></div>
+<div><h3>Security investigations</h3><p>I used Microsoft Defender, Graph and Exchange Online to investigate suspicious email. I also built log ingestion workflows for Microsoft Sentinel monitoring.</p></div>
+</div></section>
+<section id="evidence" class="wrap">
+<div class="meta">Technical notes</div><h2>How the recovery works</h2>
+<details><summary>What happens if the process runs twice?</summary><p>The model checks each control’s current state before acting. After a group failure, the retry sees that sign-in and sessions are already clear. It retries group removal and checks the license hold. A third run makes no additional changes. In production I would confirm each result with the source system and persist a case log outside the worker.</p></details>
+<details><summary>Who owns the remaining risk?</summary><p>Identity operations must verify that access was removed in every connected system. The records owner decides when the license hold can be lifted. If a missing record prevents the process from starting, the identity team needs an urgent escalation path to contain access while the record is corrected.</p></details>
+<details><summary>Verify the PowerShell model and its 11 checks</summary><p>The browser recreates the decision logic in JavaScript. The separate PowerShell exercise uses in-memory flags to test partial failure, retry, duplicate runs and eight input safeguards. It does not verify live Microsoft Graph responses.</p>
+<p>From the identity project folder with PowerShell 7, run <code>pwsh -NoProfile -File ./Offboarding.ps1 -Verify</code>.</p>
+<a href="Offboarding.ps1" download>Download PowerShell source</a> <a href="#source">Read code on this page</a>
+<a href="CONTROLS.md">Read the control evidence</a></details>
+</section>
+</main><footer><div class="wrap"><span>Jacob Murphy &nbsp; · &nbsp; Cybersecurity Engineer</span><a href="#top">Back to top ↑</a></div></footer>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const labels = ['Verify departure and identity','Block new sign-ins','Revoke active sessions','Remove group access','Review license retention'];
+const reason = {
+ approval:['HR approval is missing','Confirm the departure with HR before taking action.'],
+ protected:['This account is protected','Route the case to the identity team for an independent review.'],
+ missing:['Retention status is unknown','Escalate immediately to identity operations and the records owner. Do not assume a missing hold is permission to remove the license.']
+};
+const steps = labels.map((label,i)=>{
+ const row = document.createElement('div');
+ row.className='row'; row.setAttribute('role','listitem');
+ row.innerHTML='<span class="num">0'+(i+1)+'</span><strong>'+label+'</strong><span class="tag"></span>';
+ $('steps').append(row); return row.lastElementChild;
+});
+let timer, state, attempts, changes, entries;
+function mark(i,text,kind=''){
+ steps[i].textContent=text; steps[i].className='tag '+kind;
+}
+function record(text){
+ if(!entries) $('log').replaceChildren();
+ const item=document.createElement('li');
+ item.textContent='Run '+attempts+' · '+text;
+ $('log').append(item); $('count').textContent='('+ ++entries +')';
+}
+function show(next,phase,title,body,button){
+ state=next;
+ if($('source').open && next!=='running')displaySource(relevantSource());
+ $('phase').textContent=phase;$('heading').textContent=title;$('explanation').textContent=body;
+ $('run').textContent=button;$('run').disabled=next==='running';syncProfile();updateGuide();
+}
+function reset(){
+ clearTimeout(timer);attempts=0;entries=0;changes=new Set();
+ steps.forEach((_,i)=>mark(i,'Pending'));
+ $('log').innerHTML='<li>Waiting for the first run.</li>';$('count').textContent='';
+ const scenario=$('scenario').value;
+ const info=scenario==='failure'?'Start with the selected scenario. Watch Alex’s three sessions close, then see why 14 group memberships remain.':scenario==='standard'?'HR approval is present and no records hold applies. Follow all five steps through a routine departure.':'One safeguard needs attention. Check whether automation should proceed before changing access.';
+ show('ready',scenario==='failure'?'Step 1 of 3':'Ready to run',scenario==='failure'?'Start here':'Departure request received',info,'Start offboarding');
+}
+function advance(i){
+ const scenario=$('scenario').value;
+ const delay=matchMedia('(prefers-reduced-motion: reduce)').matches?0:470;
+ mark(i,'Checking','busy');syncProfile();
+ timer=setTimeout(()=>{
+  if(i===0 && reason[scenario]){
+   const [title,body]=reason[scenario];
+   mark(0,'Stopped','bad');steps.slice(1).forEach((_,j)=>mark(j+1,'Unchanged'));
+   record(title+'. No changes made.');
+   show('stopped','Safeguard triggered',title,body+' No account changes were made.','Choose another case');
+   return;
+  }
+  if(i===0){
+   mark(i,'Verified','done');record('Approval, effective time, identity and control data verified.');
+  } else if(changes.has(i)){
+   mark(i,'Already done','done');record(labels[i]+' — already clear, skipped.');
+  } else if(i===3 && scenario==='failure' && attempts===1){
+   mark(i,'Failed','bad');mark(4,'Waiting');
+   record('Group service unavailable. License step deferred.');
+   show('failed','Step 2 of 3 · Expected failure','14 memberships remain','Sign-in is blocked and sessions are closed. Group removal failed. Retry to remove the remaining memberships.','Retry group removal');
+   return;
+  } else if(i===4 && scenario==='failure'){
+   mark(i,'On hold','warn');record('Two licenses retained for records review.');
+  } else {
+   changes.add(i);mark(i,i===4?'Released':'Completed','done');
+   record(i===4?'No hold. License released.':labels[i]+' — completed.');
+  }
+  if(i<4){advance(i+1);return;}
+  const held=scenario==='failure';
+  if(held && attempts===2)record('Privileged role flagged for identity review.');
+  if(attempts>2 || (!held && attempts===2)){
+   show('verified','Demo complete · No duplicate changes',held?'Two reviews remain open':'No additional changes',held?'Identity operations reviews the privileged role. The records owner decides whether to release the two licenses.':'The repeat run skipped all four completed actions. No changes were needed.','See manager handoff');
+  } else if(held){
+   show('complete','Step 3 of 3 · Recovery succeeded','14 memberships removed','The retry skipped completed actions. Run it once more to check for duplicate changes.','Run again to verify');
+  } else {
+   show('complete','All steps complete','Access removed','Sign-in, sessions and group access are cleared. No hold applied, so the license was released. Run again to check for duplicate changes.','Run again to verify');
+  }
+ },delay);
+}
+$('run').onclick=()=>{
+ if(state==='running')return;
+ if(state==='verified'){
+  $('exception').checked=false;renderMilestone('0');chooseNode(5);$('impact').scrollIntoView();$('impact').focus({preventScroll:true});return;
+ }
+ if(state==='stopped'){
+  $('scenario').focus();$('scenario').scrollIntoView({block:'center'});return;
+ }
+ attempts++;
+ steps.forEach((_,i)=>{if(!changes.has(i))mark(i,'Pending')});
+ show('running','Run '+attempts,attempts===1?'Checking Alex’s access':'Rechecking current access',attempts===1?'Follow the five checks. The profile updates as each action completes.':'Completed actions are checked and skipped. Watch for any remaining work.','Working…');
+ advance(0);
+};
+$('reset').onclick=reset;$('scenario').onchange=reset;
+function displaySource(index){
+ $('part').value=String(index);
+ document.querySelectorAll('.piece').forEach((element,i)=>element.hidden=i!==index);
+ $('origin').textContent=index<6?'Sanitized runbook excerpt':'Standalone simulation · PowerShell 7';
+}
+$('part').onchange=()=>displaySource(Number($('part').value));
+function relevantSource(){
+ if(state==='verified')return 7;
+ if(state==='complete')return $('scenario').value==='failure'?6:5;
+ if(state==='stopped')return 8;
+ return 4;
+}
+$('source').addEventListener('toggle',()=>{if($('source').open && document.activeElement!==$('part'))displaySource(relevantSource())});
+document.querySelectorAll('a[href="#source"]').forEach(link=>link.onclick=()=>{
+ $('source').open=true;displaySource(relevantSource());
+});
+if(location.hash==='#source')$('source').open=true;
+// All counts are fictional. Read them from the same control state as the demo.
+const metrics=['Sign-in','Active sessions','Standard groups','Privileged roles','Licenses'].map(label=>{
+ const cell=document.createElement('div');cell.className='metric';
+ cell.innerHTML='<small>'+label+'</small><strong></strong><span></span>';
+ $('access').append(cell);return cell;
+});
+function metric(index,value,note,tone=''){
+ const cell=metrics[index];cell.dataset.tone=tone;
+ cell.children[1].textContent=value;cell.children[2].textContent=note;
+}
+const architecture=[
+ ['HR export','M5 2h10l5 5v15H5Z M14 2v6h6 M9 12h7 M9 16h5','Start with the departure record','The workflow used employee IDs to match HR records to Entra accounts. A separate Azure alert flagged missing attributes on in-scope accounts older than seven days. This excerpt shows how the runbook normalized HR dates.',0],
+ ['Blob Storage','M3 6Q12 -1 21 6V18Q12 25 3 18Z M3 6Q12 13 21 6 M3 12Q12 19 21 12','Stage the input and track processing','Azure Blob Storage holds the export and processing markers. A record that a job ran cannot tell you which actions succeeded. That is why the simulation rechecks each control.',1],
+ ['Azure Automation','M8 6L2 12l6 6 M16 6l6 6-6 6 M14 3l-4 18','Validate before changing access','The PowerShell runbook coordinates the work. The offline model checks the effective time, identity and safeguards. If a check fails, it stops before changing the account.',8],
+ ['Entra ID','M4 21v-2a8 6 0 0 1 16 0v2 M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0','Remove ordinary access and flag exceptions','Microsoft Graph connects the runbook to Entra ID. It treats ordinary, dynamic and role-assignable groups differently. The guided case models 14 standard memberships and a separate privileged role review.',4],
+ ['Exchange Online','M2 4h20v16H2Z M2 5l10 8 10-8','Review mailbox and license needs','The runbook checks mailbox size in Exchange and uses Microsoft Graph to distinguish direct and inherited licenses. This simulation uses a fictional records hold to explain why two licenses might stay assigned.',5],
+ ['Audit & review','M4 4h16v18H4Z M9 2h6v5H9Z M7 14l3 3 7-7','Give unresolved work an owner','The archived workflow records results and emails managers. Here, the activity log shows each attempt. Identity operations owns privileged access follow-up and the records owner reviews license retention. The linked test checks what the retry changed.',7]
+];
+const nodes=architecture.map(([title,path],i)=>{
+ const el=document.createElement('button');el.type='button';el.className='node';
+ el.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="'+path+'"/></svg><span>'+title+'</span><span class="tag"></span>';
+ el.onclick=()=>chooseNode(i);document.querySelector('.nodes').append(el);return el;
+});
+let chosen=2;
+function chooseNode(i){
+ chosen=i;
+ nodes.forEach((el,j)=>el.setAttribute('aria-pressed',String(i===j)));
+ $('mapLabel').textContent=architecture[i][0];$('mapTitle').textContent=architecture[i][2];
+ $('mapText').textContent=architecture[i][3];
+ $('mapSource').textContent='View '+(architecture[i][4]<6?'runbook excerpt':'offline model')+' ↑';
+}
+function nodeStatus(i,text,style=''){
+ const tag=nodes[i].lastElementChild;tag.textContent=text;tag.className='tag '+style;
+}
+function renderMilestone(day){
+ const exception=$('exception').checked;
+ document.querySelectorAll('[data-day]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.day===day)));
+ $('resources').hidden=day!=='0';
+ const copy={
+ '0':['Manager notification · Day 0','Alex’s departure and resource handoff','The manager received a termination notice, a list of Alex’s group memberships and the scheduled deletion date. The email explained how to request more time. The workflow also handled these tasks.'],
+ '23':['Manager reminder · Day 23','Seven days until scheduled deletion','The first reminder gave the manager a week to confirm access to the mailbox, files and shared resources and request more time if needed.'],
+ '29':['Manager reminder · Day 29','Final reminder before deletion','The last reminder told the manager that deletion was scheduled for the next day. A request for more time still needed a duration and justification.'],
+ '30':exception?['Exception list · Day 30','Deletion deferred','The approved exception covers today. The account stays disabled and deletion is deferred under the exception.']:['Scheduled action · Day 30','The disabled account reaches deletion','With no approved extension, the cloud account is soft-deleted in Entra ID. In the separate field tenant, deletion occurs in on-premises Active Directory. Both paths had a limited recovery window.']
+ }[day];
+ $('letterType').textContent=copy[0];$('subjectLine').textContent=copy[1];$('letterText').textContent=copy[2];
+}
+document.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>renderMilestone(b.dataset.day));
+$('exception').onchange=()=>renderMilestone('30');
+renderMilestone('0');
+function updateGuide(){
+ const guided=$('scenario').value==='failure';
+ $('route').hidden=!guided;
+ const position=state==='ready'?0:state==='failed'?1:state==='running'?Math.min(attempts-1,2):2;
+ Array.from($('route').children).forEach((item,i)=>{
+  if(i===position && state!=='verified')item.setAttribute('aria-current','step');
+  else item.removeAttribute('aria-current');
+  item.classList.toggle('past',i<position||state==='verified');
+  item.firstElementChild.textContent=i<position||state==='verified'?'✓':'0'+(i+1);
+ });
+ $('route').lastElementChild.lastElementChild.textContent=state==='verified'?'Verified':'Verify the result';
+ $('phase').closest('aside').classList.toggle('outcome',state==='verified');
+ $('mapRun').textContent=state==='verified'?'Review employee profile':$('run').textContent;
+ $('tour').disabled=state==='running';
+ const waiting=state==='failed'||state==='complete';
+ if(waiting && $('demo').getBoundingClientRect().top>=-16 && $('demo').getBoundingClientRect().top<60){
+  requestAnimationFrame(()=>{
+   if($('run').getBoundingClientRect().bottom>innerHeight-16){
+    $('run').closest('aside').scrollIntoView({block:'center'});
+   }
+  });
+ }
+ const cue=state==='running'?'Working · Please wait':state==='verified'?'Next · Manager handoff':state==='stopped'?'Explore another case':
+ guided&&waiting?(state==='failed'?'Your turn · Recovery':'Your turn · Final check'):waiting?'Your turn · Verify':'Start here';
+ $('nextCue').textContent=cue;
+ $('mapCue').textContent=state==='verified'?'Optional · Return to results':cue;
+ $('impactJump').hidden=state!=='verified';
+ for(const id of ['run','mapRun']) $(id).classList.toggle('prompted',waiting);
+
+}
+$('tour').onclick=()=>{
+ $('scenario').value='failure';
+ $('source').open=false;$('log').closest('details').open=false;
+ reset();chooseNode(2);
+ $('demo').scrollIntoView({behavior:'instant',block:'start'});
+ $('demo').focus({preventScroll:true});
+ $('run').click();
+};
+
+function syncProfile(){
+ const mode=$('scenario').value;
+ const held=mode==='failure', stopped=state==='stopped', working=state==='running';
+ const failed=state==='failed',finished=state==='complete'||state==='verified';
+ const active=steps.findIndex(el=>el.classList.contains('busy'));
+ const approved=mode!=='approval';
+ const done=idx=>changes.has(idx);
+ metric(0,done(1)?'Blocked':'Enabled',done(1)?'Was enabled':'Account status',done(1)?'ok':'');
+ metric(1,done(2)?0:3,done(2)?'3 revoked':'Signed in',done(2)?'ok':'');
+ metric(2,done(3)?0:14,done(3)?'14 removed':failed?'Retry needed':'Memberships',done(3)?'ok':failed?'error':'');
+ metric(3,held?1:0,held?'Manual review':'None assigned',held?'alert':'');
+ metric(4,done(4)?0:2,done(4)?'2 released':held?'Records hold':mode==='missing'?'Hold unknown':'Assigned',done(4)?'ok':held||mode==='missing'?'alert':'');
+ $('caseStatus').textContent=(approved?'HR approved':'Approval missing')+' · '+(stopped?'No changes made':held?'Identity team must review one privileged role.':finished?'Simulated departure complete':'Departure requested');
+ $('mapScenario').textContent=$('scenario').selectedOptions[0].textContent+' · '+(attempts?'Run '+attempts:'Before first run');
+ $('mapPhase').textContent=$('heading').textContent;
+ $('mapRun').disabled=working;$('mapRun').textContent=$('run').textContent;
+ nodeStatus(0,approved?'Approved':'No approval',approved?'done':'bad');
+ nodeStatus(1,'Record staged','done');
+ nodeStatus(2,working?'Running':failed?'Retry needed':stopped?'Stopped':finished?'Run finished':'Ready',working?'busy':failed||stopped?'bad':finished?'done':'');
+ nodeStatus(3,failed?'14 groups left':active>0&&active<4?'Checking':done(3)?held?'Role review':'Cleared':'No changes',failed?'bad':active>0&&active<4?'busy':done(3)?held?'warn':'done':'');
+ nodeStatus(4,active===4?'Checking':done(4)?'Released':finished&&held?'On hold':stopped?'Unchanged':'Waiting',active===4?'busy':done(4)?'done':finished&&held?'warn':'');
+ nodeStatus(5,stopped?'Escalate':failed?'Failure logged':finished?held?'2 reviews open':'Logged':working?'Recording':'Waiting',stopped||failed||finished&&held?'warn':finished?'done':'');
+}
+$('mapSource').onclick=event=>{
+ event.preventDefault();$('source').open=true;displaySource(architecture[chosen][4]);$('source').scrollIntoView();$('part').focus({preventScroll:true});
+};
+$('mapRun').onclick=()=>{
+ if(state==='verified'){$('demo').scrollIntoView()}
+ else if(state==='stopped'){$('run').click()}
+ else $('run').click();
+};
+const outcomes={
+ week:['Within the grace period','At exactly one week, the account has not crossed the threshold. No ticket yet.'],
+ late:['Route to the ticketing system','The account is older than seven days and still lacks an employee ID. The Azure alert flags it for follow-up.'],
+ fixed:['No missing-attribute ticket','The employee ID and other required attributes are present. Account age alone does not trigger this alert.']
+};
+const examples=document.querySelectorAll('[data-example]');
+examples.forEach(button=>button.onclick=()=>{
+ const key=button.dataset.example;
+ examples.forEach(el=>el.setAttribute('aria-pressed',String(el===button)));
+ $('alertResult').textContent=outcomes[key][0];
+ $('alertWhy').textContent=outcomes[key][1];
+ $('alertResult').parentElement.classList.toggle('ticket',key==='late');
+});
+chooseNode(2);
+displaySource(4);
+reset();
+</script></body></html>
